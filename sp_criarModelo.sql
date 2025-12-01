@@ -1,0 +1,21 @@
+CREATE PROCEDURE sp_criarModelo
+	@Nome VARCHAR(50),
+    @Tipo VARCHAR(30),
+    @Idade INT,
+    @Origem VARCHAR(30)
+AS
+BEGIN
+	BEGIN TRANSACTION
+	BEGIN TRY
+		INSERT INTO Seguivel DEFAULT VALUES;
+		DECLARE @NewID INT = SCOPE_IDENTITY();
+
+		INSERT INTO Modelo (id, nome, tipo, idade, origem)
+		VALUES(@NewID, @Nome, @Tipo, @Idade, @Origem);
+
+		COMMIT TRANSACTION
+	END TRY
+	BEGIN CATCH
+		ROLLBACK TRANSACTION; THROW;
+	END CATCH
+END

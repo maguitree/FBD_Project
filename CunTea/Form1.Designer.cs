@@ -28,24 +28,99 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dgvFeed = new System.Windows.Forms.DataGridView();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.tabControl3 = new System.Windows.Forms.TabControl();
+            this.removerMarca = new System.Windows.Forms.TabPage();
+            this.btnDelMarca = new System.Windows.Forms.Button();
+            this.label20 = new System.Windows.Forms.Label();
+            this.txtDelIdMarca = new System.Windows.Forms.TextBox();
+            this.removelModelo = new System.Windows.Forms.TabPage();
+            this.btnDelModelo = new System.Windows.Forms.Button();
+            this.label21 = new System.Windows.Forms.Label();
+            this.txtDelIdModelo = new System.Windows.Forms.TextBox();
+            this.removerEstilista = new System.Windows.Forms.TabPage();
+            this.btnDelEstilista = new System.Windows.Forms.Button();
+            this.label22 = new System.Windows.Forms.Label();
+            this.txtDelIdEstilista = new System.Windows.Forms.TextBox();
+            this.removerEvento = new System.Windows.Forms.TabPage();
+            this.label25 = new System.Windows.Forms.Label();
+            this.txtDelEventoIdMarca = new System.Windows.Forms.TextBox();
+            this.btnDelEvento = new System.Windows.Forms.Button();
+            this.label23 = new System.Windows.Forms.Label();
+            this.txtDelEventoId = new System.Windows.Forms.TextBox();
+            this.removerColecao = new System.Windows.Forms.TabPage();
+            this.btnDelColecao = new System.Windows.Forms.Button();
+            this.label24 = new System.Windows.Forms.Label();
+            this.txtDelIdColecao = new System.Windows.Forms.TextBox();
+            this.tabControl2 = new System.Windows.Forms.TabControl();
+            this.adicionarMarca = new System.Windows.Forms.TabPage();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.btnAddMarca = new System.Windows.Forms.Button();
+            this.dptMarcaData = new System.Windows.Forms.DateTimePicker();
+            this.txtMarcaSede = new System.Windows.Forms.TextBox();
+            this.txtMarcaNome = new System.Windows.Forms.TextBox();
+            this.adicionarModelo = new System.Windows.Forms.TabPage();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.btnAddModelo = new System.Windows.Forms.Button();
+            this.txtModeloOrigem = new System.Windows.Forms.TextBox();
+            this.txtModeloIdade = new System.Windows.Forms.TextBox();
+            this.txtModeloTipo = new System.Windows.Forms.TextBox();
+            this.txtModeloName = new System.Windows.Forms.TextBox();
+            this.adicionarEstilista = new System.Windows.Forms.TabPage();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label13 = new System.Windows.Forms.Label();
+            this.btnAddEstilista = new System.Windows.Forms.Button();
+            this.txtEstilistaIdMarca = new System.Windows.Forms.TextBox();
+            this.txtEstilistaName = new System.Windows.Forms.TextBox();
+            this.adicionarEvento = new System.Windows.Forms.TabPage();
+            this.label16 = new System.Windows.Forms.Label();
+            this.txtEventoDesc = new System.Windows.Forms.TextBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
+            this.btnAddEvento = new System.Windows.Forms.Button();
+            this.txtEventoLocal = new System.Windows.Forms.TextBox();
+            this.txtEventoEpoca = new System.Windows.Forms.TextBox();
+            this.txtEventoAno = new System.Windows.Forms.TextBox();
+            this.txtEventoIdMarca = new System.Windows.Forms.TextBox();
+            this.adicionarColecao = new System.Windows.Forms.TabPage();
+            this.label19 = new System.Windows.Forms.Label();
+            this.txtColecaoIdMarca = new System.Windows.Forms.TextBox();
+            this.label17 = new System.Windows.Forms.Label();
+            this.label18 = new System.Windows.Forms.Label();
+            this.btnAddColecao = new System.Windows.Forms.Button();
+            this.txtColecaoIdEvento = new System.Windows.Forms.TextBox();
+            this.txtColecaoNome = new System.Windows.Forms.TextBox();
             this.tabPage3 = new System.Windows.Forms.TabPage();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).BeginInit();
+            this.dgvFeed = new System.Windows.Forms.DataGridView();
+            this.btnRefresh = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
+            this.tabPage2.SuspendLayout();
+            this.tabControl3.SuspendLayout();
+            this.removerMarca.SuspendLayout();
+            this.removelModelo.SuspendLayout();
+            this.removerEstilista.SuspendLayout();
+            this.removerEvento.SuspendLayout();
+            this.removerColecao.SuspendLayout();
+            this.tabControl2.SuspendLayout();
+            this.adicionarMarca.SuspendLayout();
+            this.adicionarModelo.SuspendLayout();
+            this.adicionarEstilista.SuspendLayout();
+            this.adicionarEvento.SuspendLayout();
+            this.adicionarColecao.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).BeginInit();
             this.SuspendLayout();
-            // 
-            // dgvFeed
-            // 
-            this.dgvFeed.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvFeed.Location = new System.Drawing.Point(0, 0);
-            this.dgvFeed.Name = "dgvFeed";
-            this.dgvFeed.Size = new System.Drawing.Size(799, 425);
-            this.dgvFeed.TabIndex = 0;
-            this.dgvFeed.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // tabControl1
             // 
@@ -60,6 +135,7 @@
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.btnRefresh);
             this.tabPage1.Controls.Add(this.dgvFeed);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
@@ -68,10 +144,13 @@
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Feed & Trends";
             this.tabPage1.UseVisualStyleBackColor = true;
-            this.tabPage1.Click += new System.EventHandler(this.tabPage1_Click);
             // 
             // tabPage2
             // 
+            this.tabPage2.Controls.Add(this.label2);
+            this.tabPage2.Controls.Add(this.label1);
+            this.tabPage2.Controls.Add(this.tabControl3);
+            this.tabPage2.Controls.Add(this.tabControl2);
             this.tabPage2.Location = new System.Drawing.Point(4, 22);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
@@ -79,6 +158,665 @@
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Gestão";
             this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(562, 50);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(50, 13);
+            this.label2.TabIndex = 3;
+            this.label2.Text = "Remover";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(150, 48);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(51, 13);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Adicionar";
+            // 
+            // tabControl3
+            // 
+            this.tabControl3.Controls.Add(this.removerMarca);
+            this.tabControl3.Controls.Add(this.removelModelo);
+            this.tabControl3.Controls.Add(this.removerEstilista);
+            this.tabControl3.Controls.Add(this.removerEvento);
+            this.tabControl3.Controls.Add(this.removerColecao);
+            this.tabControl3.Location = new System.Drawing.Point(449, 77);
+            this.tabControl3.Name = "tabControl3";
+            this.tabControl3.SelectedIndex = 0;
+            this.tabControl3.Size = new System.Drawing.Size(290, 296);
+            this.tabControl3.TabIndex = 1;
+            // 
+            // removerMarca
+            // 
+            this.removerMarca.Controls.Add(this.btnDelMarca);
+            this.removerMarca.Controls.Add(this.label20);
+            this.removerMarca.Controls.Add(this.txtDelIdMarca);
+            this.removerMarca.Location = new System.Drawing.Point(4, 22);
+            this.removerMarca.Name = "removerMarca";
+            this.removerMarca.Padding = new System.Windows.Forms.Padding(3);
+            this.removerMarca.Size = new System.Drawing.Size(282, 270);
+            this.removerMarca.TabIndex = 0;
+            this.removerMarca.Text = "Marcas";
+            this.removerMarca.UseVisualStyleBackColor = true;
+            // 
+            // btnDelMarca
+            // 
+            this.btnDelMarca.Location = new System.Drawing.Point(65, 208);
+            this.btnDelMarca.Name = "btnDelMarca";
+            this.btnDelMarca.Size = new System.Drawing.Size(167, 22);
+            this.btnDelMarca.TabIndex = 2;
+            this.btnDelMarca.Text = "Apagar Marca";
+            this.btnDelMarca.UseVisualStyleBackColor = true;
+            this.btnDelMarca.Click += new System.EventHandler(this.btnDelMarca_Click);
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.Location = new System.Drawing.Point(28, 74);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(51, 13);
+            this.label20.TabIndex = 1;
+            this.label20.Text = "ID Marca";
+            // 
+            // txtDelIdMarca
+            // 
+            this.txtDelIdMarca.Location = new System.Drawing.Point(84, 69);
+            this.txtDelIdMarca.Name = "txtDelIdMarca";
+            this.txtDelIdMarca.Size = new System.Drawing.Size(172, 20);
+            this.txtDelIdMarca.TabIndex = 0;
+            // 
+            // removelModelo
+            // 
+            this.removelModelo.Controls.Add(this.btnDelModelo);
+            this.removelModelo.Controls.Add(this.label21);
+            this.removelModelo.Controls.Add(this.txtDelIdModelo);
+            this.removelModelo.Location = new System.Drawing.Point(4, 22);
+            this.removelModelo.Name = "removelModelo";
+            this.removelModelo.Padding = new System.Windows.Forms.Padding(3);
+            this.removelModelo.Size = new System.Drawing.Size(282, 270);
+            this.removelModelo.TabIndex = 1;
+            this.removelModelo.Text = "Modelos";
+            this.removelModelo.UseVisualStyleBackColor = true;
+            // 
+            // btnDelModelo
+            // 
+            this.btnDelModelo.Location = new System.Drawing.Point(64, 194);
+            this.btnDelModelo.Name = "btnDelModelo";
+            this.btnDelModelo.Size = new System.Drawing.Size(167, 22);
+            this.btnDelModelo.TabIndex = 5;
+            this.btnDelModelo.Text = "Apagar Modelo";
+            this.btnDelModelo.UseVisualStyleBackColor = true;
+            this.btnDelModelo.Click += new System.EventHandler(this.btnDelModelo_Click);
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Location = new System.Drawing.Point(21, 58);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(56, 13);
+            this.label21.TabIndex = 4;
+            this.label21.Text = "ID Modelo";
+            // 
+            // txtDelIdModelo
+            // 
+            this.txtDelIdModelo.Location = new System.Drawing.Point(83, 55);
+            this.txtDelIdModelo.Name = "txtDelIdModelo";
+            this.txtDelIdModelo.Size = new System.Drawing.Size(172, 20);
+            this.txtDelIdModelo.TabIndex = 3;
+            // 
+            // removerEstilista
+            // 
+            this.removerEstilista.Controls.Add(this.btnDelEstilista);
+            this.removerEstilista.Controls.Add(this.label22);
+            this.removerEstilista.Controls.Add(this.txtDelIdEstilista);
+            this.removerEstilista.Location = new System.Drawing.Point(4, 22);
+            this.removerEstilista.Name = "removerEstilista";
+            this.removerEstilista.Size = new System.Drawing.Size(282, 270);
+            this.removerEstilista.TabIndex = 2;
+            this.removerEstilista.Text = "Estilistas";
+            this.removerEstilista.UseVisualStyleBackColor = true;
+            // 
+            // btnDelEstilista
+            // 
+            this.btnDelEstilista.Location = new System.Drawing.Point(64, 194);
+            this.btnDelEstilista.Name = "btnDelEstilista";
+            this.btnDelEstilista.Size = new System.Drawing.Size(167, 22);
+            this.btnDelEstilista.TabIndex = 5;
+            this.btnDelEstilista.Text = "Apagar Estilista";
+            this.btnDelEstilista.UseVisualStyleBackColor = true;
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.Location = new System.Drawing.Point(21, 58);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(56, 13);
+            this.label22.TabIndex = 4;
+            this.label22.Text = "ID Estilista";
+            // 
+            // txtDelIdEstilista
+            // 
+            this.txtDelIdEstilista.Location = new System.Drawing.Point(83, 55);
+            this.txtDelIdEstilista.Name = "txtDelIdEstilista";
+            this.txtDelIdEstilista.Size = new System.Drawing.Size(172, 20);
+            this.txtDelIdEstilista.TabIndex = 3;
+            // 
+            // removerEvento
+            // 
+            this.removerEvento.Controls.Add(this.label25);
+            this.removerEvento.Controls.Add(this.txtDelEventoIdMarca);
+            this.removerEvento.Controls.Add(this.btnDelEvento);
+            this.removerEvento.Controls.Add(this.label23);
+            this.removerEvento.Controls.Add(this.txtDelEventoId);
+            this.removerEvento.Location = new System.Drawing.Point(4, 22);
+            this.removerEvento.Name = "removerEvento";
+            this.removerEvento.Size = new System.Drawing.Size(282, 270);
+            this.removerEvento.TabIndex = 3;
+            this.removerEvento.Text = "Eventos";
+            this.removerEvento.UseVisualStyleBackColor = true;
+            // 
+            // label25
+            // 
+            this.label25.AutoSize = true;
+            this.label25.Location = new System.Drawing.Point(22, 98);
+            this.label25.Name = "label25";
+            this.label25.Size = new System.Drawing.Size(51, 13);
+            this.label25.TabIndex = 7;
+            this.label25.Text = "ID Marca";
+            // 
+            // txtDelEventoIdMarca
+            // 
+            this.txtDelEventoIdMarca.Location = new System.Drawing.Point(83, 95);
+            this.txtDelEventoIdMarca.Name = "txtDelEventoIdMarca";
+            this.txtDelEventoIdMarca.Size = new System.Drawing.Size(172, 20);
+            this.txtDelEventoIdMarca.TabIndex = 6;
+            // 
+            // btnDelEvento
+            // 
+            this.btnDelEvento.Location = new System.Drawing.Point(64, 194);
+            this.btnDelEvento.Name = "btnDelEvento";
+            this.btnDelEvento.Size = new System.Drawing.Size(167, 22);
+            this.btnDelEvento.TabIndex = 5;
+            this.btnDelEvento.Text = "Apagar Evento";
+            this.btnDelEvento.UseVisualStyleBackColor = true;
+            // 
+            // label23
+            // 
+            this.label23.AutoSize = true;
+            this.label23.Location = new System.Drawing.Point(22, 58);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(55, 13);
+            this.label23.TabIndex = 4;
+            this.label23.Text = "ID Evento";
+            // 
+            // txtDelEventoId
+            // 
+            this.txtDelEventoId.Location = new System.Drawing.Point(83, 55);
+            this.txtDelEventoId.Name = "txtDelEventoId";
+            this.txtDelEventoId.Size = new System.Drawing.Size(172, 20);
+            this.txtDelEventoId.TabIndex = 3;
+            // 
+            // removerColecao
+            // 
+            this.removerColecao.Controls.Add(this.btnDelColecao);
+            this.removerColecao.Controls.Add(this.label24);
+            this.removerColecao.Controls.Add(this.txtDelIdColecao);
+            this.removerColecao.Location = new System.Drawing.Point(4, 22);
+            this.removerColecao.Name = "removerColecao";
+            this.removerColecao.Size = new System.Drawing.Size(282, 270);
+            this.removerColecao.TabIndex = 4;
+            this.removerColecao.Text = "Coleções";
+            this.removerColecao.UseVisualStyleBackColor = true;
+            // 
+            // btnDelColecao
+            // 
+            this.btnDelColecao.Location = new System.Drawing.Point(64, 194);
+            this.btnDelColecao.Name = "btnDelColecao";
+            this.btnDelColecao.Size = new System.Drawing.Size(167, 22);
+            this.btnDelColecao.TabIndex = 5;
+            this.btnDelColecao.Text = "Apagar Colecao";
+            this.btnDelColecao.UseVisualStyleBackColor = true;
+            // 
+            // label24
+            // 
+            this.label24.AutoSize = true;
+            this.label24.Location = new System.Drawing.Point(17, 58);
+            this.label24.Name = "label24";
+            this.label24.Size = new System.Drawing.Size(60, 13);
+            this.label24.TabIndex = 4;
+            this.label24.Text = "ID Colecao";
+            // 
+            // txtDelIdColecao
+            // 
+            this.txtDelIdColecao.Location = new System.Drawing.Point(83, 55);
+            this.txtDelIdColecao.Name = "txtDelIdColecao";
+            this.txtDelIdColecao.Size = new System.Drawing.Size(172, 20);
+            this.txtDelIdColecao.TabIndex = 3;
+            // 
+            // tabControl2
+            // 
+            this.tabControl2.Controls.Add(this.adicionarMarca);
+            this.tabControl2.Controls.Add(this.adicionarModelo);
+            this.tabControl2.Controls.Add(this.adicionarEstilista);
+            this.tabControl2.Controls.Add(this.adicionarEvento);
+            this.tabControl2.Controls.Add(this.adicionarColecao);
+            this.tabControl2.Location = new System.Drawing.Point(39, 77);
+            this.tabControl2.Name = "tabControl2";
+            this.tabControl2.SelectedIndex = 0;
+            this.tabControl2.Size = new System.Drawing.Size(290, 296);
+            this.tabControl2.TabIndex = 0;
+            // 
+            // adicionarMarca
+            // 
+            this.adicionarMarca.Controls.Add(this.label5);
+            this.adicionarMarca.Controls.Add(this.label4);
+            this.adicionarMarca.Controls.Add(this.label3);
+            this.adicionarMarca.Controls.Add(this.btnAddMarca);
+            this.adicionarMarca.Controls.Add(this.dptMarcaData);
+            this.adicionarMarca.Controls.Add(this.txtMarcaSede);
+            this.adicionarMarca.Controls.Add(this.txtMarcaNome);
+            this.adicionarMarca.Location = new System.Drawing.Point(4, 22);
+            this.adicionarMarca.Name = "adicionarMarca";
+            this.adicionarMarca.Padding = new System.Windows.Forms.Padding(3);
+            this.adicionarMarca.Size = new System.Drawing.Size(282, 270);
+            this.adicionarMarca.TabIndex = 0;
+            this.adicionarMarca.Text = "Marcas";
+            this.adicionarMarca.UseVisualStyleBackColor = true;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(17, 129);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(69, 13);
+            this.label5.TabIndex = 6;
+            this.label5.Text = "Data Criacao";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(54, 80);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(32, 13);
+            this.label4.TabIndex = 5;
+            this.label4.Text = "Sede";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(54, 38);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(35, 13);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "Nome";
+            // 
+            // btnAddMarca
+            // 
+            this.btnAddMarca.Location = new System.Drawing.Point(92, 217);
+            this.btnAddMarca.Name = "btnAddMarca";
+            this.btnAddMarca.Size = new System.Drawing.Size(132, 23);
+            this.btnAddMarca.TabIndex = 3;
+            this.btnAddMarca.Text = "Adicionar Marca";
+            this.btnAddMarca.UseVisualStyleBackColor = true;
+            this.btnAddMarca.Click += new System.EventHandler(this.btnAddMarca_Click);
+            // 
+            // dptMarcaData
+            // 
+            this.dptMarcaData.Location = new System.Drawing.Point(92, 123);
+            this.dptMarcaData.Name = "dptMarcaData";
+            this.dptMarcaData.Size = new System.Drawing.Size(166, 20);
+            this.dptMarcaData.TabIndex = 2;
+            // 
+            // txtMarcaSede
+            // 
+            this.txtMarcaSede.Location = new System.Drawing.Point(92, 77);
+            this.txtMarcaSede.Name = "txtMarcaSede";
+            this.txtMarcaSede.Size = new System.Drawing.Size(166, 20);
+            this.txtMarcaSede.TabIndex = 1;
+            // 
+            // txtMarcaNome
+            // 
+            this.txtMarcaNome.Location = new System.Drawing.Point(92, 35);
+            this.txtMarcaNome.Name = "txtMarcaNome";
+            this.txtMarcaNome.Size = new System.Drawing.Size(166, 20);
+            this.txtMarcaNome.TabIndex = 0;
+            // 
+            // adicionarModelo
+            // 
+            this.adicionarModelo.Controls.Add(this.label9);
+            this.adicionarModelo.Controls.Add(this.label8);
+            this.adicionarModelo.Controls.Add(this.label7);
+            this.adicionarModelo.Controls.Add(this.label6);
+            this.adicionarModelo.Controls.Add(this.btnAddModelo);
+            this.adicionarModelo.Controls.Add(this.txtModeloOrigem);
+            this.adicionarModelo.Controls.Add(this.txtModeloIdade);
+            this.adicionarModelo.Controls.Add(this.txtModeloTipo);
+            this.adicionarModelo.Controls.Add(this.txtModeloName);
+            this.adicionarModelo.Location = new System.Drawing.Point(4, 22);
+            this.adicionarModelo.Name = "adicionarModelo";
+            this.adicionarModelo.Padding = new System.Windows.Forms.Padding(3);
+            this.adicionarModelo.Size = new System.Drawing.Size(282, 270);
+            this.adicionarModelo.TabIndex = 1;
+            this.adicionarModelo.Text = "Modelos";
+            this.adicionarModelo.UseVisualStyleBackColor = true;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(51, 173);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(40, 13);
+            this.label9.TabIndex = 8;
+            this.label9.Text = "Origem";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(51, 130);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(34, 13);
+            this.label8.TabIndex = 7;
+            this.label8.Text = "Idade";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(51, 88);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(28, 13);
+            this.label7.TabIndex = 6;
+            this.label7.Text = "Tipo";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(51, 49);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(35, 13);
+            this.label6.TabIndex = 5;
+            this.label6.Text = "Nome";
+            // 
+            // btnAddModelo
+            // 
+            this.btnAddModelo.Location = new System.Drawing.Point(92, 225);
+            this.btnAddModelo.Name = "btnAddModelo";
+            this.btnAddModelo.Size = new System.Drawing.Size(135, 23);
+            this.btnAddModelo.TabIndex = 4;
+            this.btnAddModelo.Text = "Adicionar Modelo";
+            this.btnAddModelo.UseVisualStyleBackColor = true;
+            this.btnAddModelo.Click += new System.EventHandler(this.btnAddModelo_Click);
+            // 
+            // txtModeloOrigem
+            // 
+            this.txtModeloOrigem.Location = new System.Drawing.Point(92, 170);
+            this.txtModeloOrigem.Name = "txtModeloOrigem";
+            this.txtModeloOrigem.Size = new System.Drawing.Size(156, 20);
+            this.txtModeloOrigem.TabIndex = 3;
+            // 
+            // txtModeloIdade
+            // 
+            this.txtModeloIdade.Location = new System.Drawing.Point(92, 127);
+            this.txtModeloIdade.Name = "txtModeloIdade";
+            this.txtModeloIdade.Size = new System.Drawing.Size(156, 20);
+            this.txtModeloIdade.TabIndex = 2;
+            // 
+            // txtModeloTipo
+            // 
+            this.txtModeloTipo.Location = new System.Drawing.Point(92, 88);
+            this.txtModeloTipo.Name = "txtModeloTipo";
+            this.txtModeloTipo.Size = new System.Drawing.Size(156, 20);
+            this.txtModeloTipo.TabIndex = 1;
+            // 
+            // txtModeloName
+            // 
+            this.txtModeloName.Location = new System.Drawing.Point(92, 46);
+            this.txtModeloName.Name = "txtModeloName";
+            this.txtModeloName.Size = new System.Drawing.Size(156, 20);
+            this.txtModeloName.TabIndex = 0;
+            // 
+            // adicionarEstilista
+            // 
+            this.adicionarEstilista.Controls.Add(this.label12);
+            this.adicionarEstilista.Controls.Add(this.label13);
+            this.adicionarEstilista.Controls.Add(this.btnAddEstilista);
+            this.adicionarEstilista.Controls.Add(this.txtEstilistaIdMarca);
+            this.adicionarEstilista.Controls.Add(this.txtEstilistaName);
+            this.adicionarEstilista.Location = new System.Drawing.Point(4, 22);
+            this.adicionarEstilista.Name = "adicionarEstilista";
+            this.adicionarEstilista.Size = new System.Drawing.Size(282, 270);
+            this.adicionarEstilista.TabIndex = 2;
+            this.adicionarEstilista.Text = "Estilistas";
+            this.adicionarEstilista.UseVisualStyleBackColor = true;
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Location = new System.Drawing.Point(27, 79);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(51, 13);
+            this.label12.TabIndex = 15;
+            this.label12.Text = "ID Marca";
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(43, 37);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(35, 13);
+            this.label13.TabIndex = 14;
+            this.label13.Text = "Nome";
+            // 
+            // btnAddEstilista
+            // 
+            this.btnAddEstilista.Location = new System.Drawing.Point(84, 211);
+            this.btnAddEstilista.Name = "btnAddEstilista";
+            this.btnAddEstilista.Size = new System.Drawing.Size(135, 23);
+            this.btnAddEstilista.TabIndex = 13;
+            this.btnAddEstilista.Text = "Adicionar Estilista";
+            this.btnAddEstilista.UseVisualStyleBackColor = true;
+            this.btnAddEstilista.Click += new System.EventHandler(this.btnAddEstilista_Click);
+            // 
+            // txtEstilistaIdMarca
+            // 
+            this.txtEstilistaIdMarca.Location = new System.Drawing.Point(84, 76);
+            this.txtEstilistaIdMarca.Name = "txtEstilistaIdMarca";
+            this.txtEstilistaIdMarca.Size = new System.Drawing.Size(156, 20);
+            this.txtEstilistaIdMarca.TabIndex = 10;
+            // 
+            // txtEstilistaName
+            // 
+            this.txtEstilistaName.Location = new System.Drawing.Point(84, 34);
+            this.txtEstilistaName.Name = "txtEstilistaName";
+            this.txtEstilistaName.Size = new System.Drawing.Size(156, 20);
+            this.txtEstilistaName.TabIndex = 9;
+            // 
+            // adicionarEvento
+            // 
+            this.adicionarEvento.Controls.Add(this.label16);
+            this.adicionarEvento.Controls.Add(this.txtEventoDesc);
+            this.adicionarEvento.Controls.Add(this.label10);
+            this.adicionarEvento.Controls.Add(this.label11);
+            this.adicionarEvento.Controls.Add(this.label14);
+            this.adicionarEvento.Controls.Add(this.label15);
+            this.adicionarEvento.Controls.Add(this.btnAddEvento);
+            this.adicionarEvento.Controls.Add(this.txtEventoLocal);
+            this.adicionarEvento.Controls.Add(this.txtEventoEpoca);
+            this.adicionarEvento.Controls.Add(this.txtEventoAno);
+            this.adicionarEvento.Controls.Add(this.txtEventoIdMarca);
+            this.adicionarEvento.Location = new System.Drawing.Point(4, 22);
+            this.adicionarEvento.Name = "adicionarEvento";
+            this.adicionarEvento.Size = new System.Drawing.Size(282, 270);
+            this.adicionarEvento.TabIndex = 3;
+            this.adicionarEvento.Text = "Eventos";
+            this.adicionarEvento.UseVisualStyleBackColor = true;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Location = new System.Drawing.Point(26, 190);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(55, 13);
+            this.label16.TabIndex = 19;
+            this.label16.Text = "Descrição";
+            // 
+            // txtEventoDesc
+            // 
+            this.txtEventoDesc.Location = new System.Drawing.Point(84, 187);
+            this.txtEventoDesc.Name = "txtEventoDesc";
+            this.txtEventoDesc.Size = new System.Drawing.Size(156, 20);
+            this.txtEventoDesc.TabIndex = 18;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(43, 148);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(33, 13);
+            this.label10.TabIndex = 17;
+            this.label10.Text = "Local";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(39, 105);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(38, 13);
+            this.label11.TabIndex = 16;
+            this.label11.Text = "Época";
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Location = new System.Drawing.Point(43, 63);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(26, 13);
+            this.label14.TabIndex = 15;
+            this.label14.Text = "Ano";
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Location = new System.Drawing.Point(26, 24);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(51, 13);
+            this.label15.TabIndex = 14;
+            this.label15.Text = "ID Marca";
+            // 
+            // btnAddEvento
+            // 
+            this.btnAddEvento.Location = new System.Drawing.Point(84, 224);
+            this.btnAddEvento.Name = "btnAddEvento";
+            this.btnAddEvento.Size = new System.Drawing.Size(135, 23);
+            this.btnAddEvento.TabIndex = 13;
+            this.btnAddEvento.Text = "Adicionar Evento";
+            this.btnAddEvento.UseVisualStyleBackColor = true;
+            this.btnAddEvento.Click += new System.EventHandler(this.btnAddEvento_Click);
+            // 
+            // txtEventoLocal
+            // 
+            this.txtEventoLocal.Location = new System.Drawing.Point(84, 145);
+            this.txtEventoLocal.Name = "txtEventoLocal";
+            this.txtEventoLocal.Size = new System.Drawing.Size(156, 20);
+            this.txtEventoLocal.TabIndex = 12;
+            // 
+            // txtEventoEpoca
+            // 
+            this.txtEventoEpoca.Location = new System.Drawing.Point(84, 102);
+            this.txtEventoEpoca.Name = "txtEventoEpoca";
+            this.txtEventoEpoca.Size = new System.Drawing.Size(156, 20);
+            this.txtEventoEpoca.TabIndex = 11;
+            // 
+            // txtEventoAno
+            // 
+            this.txtEventoAno.Location = new System.Drawing.Point(84, 63);
+            this.txtEventoAno.Name = "txtEventoAno";
+            this.txtEventoAno.Size = new System.Drawing.Size(156, 20);
+            this.txtEventoAno.TabIndex = 10;
+            // 
+            // txtEventoIdMarca
+            // 
+            this.txtEventoIdMarca.Location = new System.Drawing.Point(84, 21);
+            this.txtEventoIdMarca.Name = "txtEventoIdMarca";
+            this.txtEventoIdMarca.Size = new System.Drawing.Size(156, 20);
+            this.txtEventoIdMarca.TabIndex = 9;
+            // 
+            // adicionarColecao
+            // 
+            this.adicionarColecao.Controls.Add(this.label19);
+            this.adicionarColecao.Controls.Add(this.txtColecaoIdMarca);
+            this.adicionarColecao.Controls.Add(this.label17);
+            this.adicionarColecao.Controls.Add(this.label18);
+            this.adicionarColecao.Controls.Add(this.btnAddColecao);
+            this.adicionarColecao.Controls.Add(this.txtColecaoIdEvento);
+            this.adicionarColecao.Controls.Add(this.txtColecaoNome);
+            this.adicionarColecao.Location = new System.Drawing.Point(4, 22);
+            this.adicionarColecao.Name = "adicionarColecao";
+            this.adicionarColecao.Size = new System.Drawing.Size(282, 270);
+            this.adicionarColecao.TabIndex = 4;
+            this.adicionarColecao.Text = "Coleções";
+            this.adicionarColecao.UseVisualStyleBackColor = true;
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Location = new System.Drawing.Point(26, 121);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(51, 13);
+            this.label19.TabIndex = 22;
+            this.label19.Text = "ID Marca";
+            // 
+            // txtColecaoIdMarca
+            // 
+            this.txtColecaoIdMarca.Location = new System.Drawing.Point(83, 118);
+            this.txtColecaoIdMarca.Name = "txtColecaoIdMarca";
+            this.txtColecaoIdMarca.Size = new System.Drawing.Size(156, 20);
+            this.txtColecaoIdMarca.TabIndex = 21;
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Location = new System.Drawing.Point(26, 76);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(55, 13);
+            this.label17.TabIndex = 20;
+            this.label17.Text = "ID Evento";
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Location = new System.Drawing.Point(42, 34);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(35, 13);
+            this.label18.TabIndex = 19;
+            this.label18.Text = "Nome";
+            // 
+            // btnAddColecao
+            // 
+            this.btnAddColecao.Location = new System.Drawing.Point(83, 208);
+            this.btnAddColecao.Name = "btnAddColecao";
+            this.btnAddColecao.Size = new System.Drawing.Size(135, 23);
+            this.btnAddColecao.TabIndex = 18;
+            this.btnAddColecao.Text = "Adicionar Coleção";
+            this.btnAddColecao.UseVisualStyleBackColor = true;
+            this.btnAddColecao.Click += new System.EventHandler(this.btnAddColecao_Click);
+            // 
+            // txtColecaoIdEvento
+            // 
+            this.txtColecaoIdEvento.Location = new System.Drawing.Point(83, 73);
+            this.txtColecaoIdEvento.Name = "txtColecaoIdEvento";
+            this.txtColecaoIdEvento.Size = new System.Drawing.Size(156, 20);
+            this.txtColecaoIdEvento.TabIndex = 17;
+            // 
+            // txtColecaoNome
+            // 
+            this.txtColecaoNome.Location = new System.Drawing.Point(83, 31);
+            this.txtColecaoNome.Name = "txtColecaoNome";
+            this.txtColecaoNome.Size = new System.Drawing.Size(156, 20);
+            this.txtColecaoNome.TabIndex = 16;
             // 
             // tabPage3
             // 
@@ -90,6 +828,23 @@
             this.tabPage3.Text = "Minha Área";
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
+            // dgvFeed
+            // 
+            this.dgvFeed.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvFeed.Location = new System.Drawing.Point(0, 29);
+            this.dgvFeed.Name = "dgvFeed";
+            this.dgvFeed.Size = new System.Drawing.Size(799, 396);
+            this.dgvFeed.TabIndex = 0;
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.Location = new System.Drawing.Point(714, 3);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(75, 23);
+            this.btnRefresh.TabIndex = 1;
+            this.btnRefresh.Text = "Refresh";
+            this.btnRefresh.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -99,20 +854,114 @@
             this.Name = "Form1";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).EndInit();
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
+            this.tabPage2.ResumeLayout(false);
+            this.tabPage2.PerformLayout();
+            this.tabControl3.ResumeLayout(false);
+            this.removerMarca.ResumeLayout(false);
+            this.removerMarca.PerformLayout();
+            this.removelModelo.ResumeLayout(false);
+            this.removelModelo.PerformLayout();
+            this.removerEstilista.ResumeLayout(false);
+            this.removerEstilista.PerformLayout();
+            this.removerEvento.ResumeLayout(false);
+            this.removerEvento.PerformLayout();
+            this.removerColecao.ResumeLayout(false);
+            this.removerColecao.PerformLayout();
+            this.tabControl2.ResumeLayout(false);
+            this.adicionarMarca.ResumeLayout(false);
+            this.adicionarMarca.PerformLayout();
+            this.adicionarModelo.ResumeLayout(false);
+            this.adicionarModelo.PerformLayout();
+            this.adicionarEstilista.ResumeLayout(false);
+            this.adicionarEstilista.PerformLayout();
+            this.adicionarEvento.ResumeLayout(false);
+            this.adicionarEvento.PerformLayout();
+            this.adicionarColecao.ResumeLayout(false);
+            this.adicionarColecao.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
-        private System.Windows.Forms.DataGridView dgvFeed;
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.TabPage tabPage3;
+        private System.Windows.Forms.TabControl tabControl2;
+        private System.Windows.Forms.TabPage adicionarMarca;
+        private System.Windows.Forms.TabPage adicionarModelo;
+        private System.Windows.Forms.TabPage adicionarEvento;
+        private System.Windows.Forms.TabPage adicionarColecao;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.TabControl tabControl3;
+        private System.Windows.Forms.TabPage removerMarca;
+        private System.Windows.Forms.TabPage removelModelo;
+        private System.Windows.Forms.TabPage removerEstilista;
+        private System.Windows.Forms.TabPage removerEvento;
+        private System.Windows.Forms.TabPage removerColecao;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Button btnAddMarca;
+        private System.Windows.Forms.DateTimePicker dptMarcaData;
+        private System.Windows.Forms.TextBox txtMarcaSede;
+        private System.Windows.Forms.TextBox txtMarcaNome;
+        private System.Windows.Forms.TextBox txtModeloIdade;
+        private System.Windows.Forms.TextBox txtModeloTipo;
+        private System.Windows.Forms.TextBox txtModeloName;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Button btnAddModelo;
+        private System.Windows.Forms.TextBox txtModeloOrigem;
+        private System.Windows.Forms.TabPage adicionarEstilista;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Button btnAddEstilista;
+        private System.Windows.Forms.TextBox txtEstilistaIdMarca;
+        private System.Windows.Forms.TextBox txtEstilistaName;
+        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.TextBox txtEventoDesc;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Button btnAddEvento;
+        private System.Windows.Forms.TextBox txtEventoLocal;
+        private System.Windows.Forms.TextBox txtEventoEpoca;
+        private System.Windows.Forms.TextBox txtEventoAno;
+        private System.Windows.Forms.TextBox txtEventoIdMarca;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.TextBox txtColecaoIdMarca;
+        private System.Windows.Forms.Label label17;
+        private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.Button btnAddColecao;
+        private System.Windows.Forms.TextBox txtColecaoIdEvento;
+        private System.Windows.Forms.TextBox txtColecaoNome;
+        private System.Windows.Forms.Button btnDelMarca;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.TextBox txtDelIdMarca;
+        private System.Windows.Forms.Button btnDelModelo;
+        private System.Windows.Forms.Label label21;
+        private System.Windows.Forms.TextBox txtDelIdModelo;
+        private System.Windows.Forms.Button btnDelEstilista;
+        private System.Windows.Forms.Label label22;
+        private System.Windows.Forms.TextBox txtDelIdEstilista;
+        private System.Windows.Forms.Button btnDelEvento;
+        private System.Windows.Forms.Label label23;
+        private System.Windows.Forms.TextBox txtDelEventoId;
+        private System.Windows.Forms.Button btnDelColecao;
+        private System.Windows.Forms.Label label24;
+        private System.Windows.Forms.TextBox txtDelIdColecao;
+        private System.Windows.Forms.Label label25;
+        private System.Windows.Forms.TextBox txtDelEventoIdMarca;
+        private System.Windows.Forms.DataGridView dgvFeed;
+        private System.Windows.Forms.Button btnRefresh;
     }
 }
 

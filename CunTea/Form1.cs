@@ -1,7 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.SqlClient;
 
 namespace CunTea
 {
@@ -29,7 +35,11 @@ namespace CunTea
                 this.Text = "Fashion Manager - Administrador";
             }
 
-            string connectionString = @"Data Source = tcp:mednat.ieeta.pt\SQLSERVER,8101; Initial Catalog = p1g2; Persist Security Info = True; User ID = p1g2; Password=baddie250602!; TrustServerCertificate=True";
+            CarregarDadosFeed();
+        }
+        private void CarregarDadosFeed()
+        {
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -37,9 +47,9 @@ namespace CunTea
                 {
                     cn.Open();
 
-                    string sql = "SELECT * FROM Modelo"; //aqui colocamos as views, udfs, tudo oq criarmos no sql server
-                    SqlCommand cmd = new SqlCommand(sql, cn);
+                    string sql = "SELECT * from Marca";
 
+                    SqlCommand cmd = new SqlCommand(sql, cn);
                     SqlDataAdapter adapter = new SqlDataAdapter(cmd);
                     DataTable dt = new DataTable();
 
@@ -49,20 +59,165 @@ namespace CunTea
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Erro: " + ex.Message);
+                    MessageBox.Show("Erro ao carregar feed: " + ex.Message);
                 }
             }
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void btnRefresh_Click(object sender, EventArgs e)
         {
-
+            CarregarDadosFeed(); 
         }
 
-        private void tabPage1_Click(object sender, EventArgs e)
+        private void btnAddMarca_Click(object sender, EventArgs e)
         {
+            ExecutarSPCriacao("sp_criarMarca", cmd => {
+                cmd.Parameters.AddWithValue("@Nome", txtMarcaNome.Text);
+                cmd.Parameters.AddWithValue("@Sede", txtMarcaSede.Text);
+                cmd.Parameters.AddWithValue("@DataCriacao", dptMarcaData.Value); 
+            }, "Marca criada!");
 
+            txtMarcaNome.Clear(); txtMarcaSede.Clear();
         }
+
+        private void btnAddModelo_Click(object sender, EventArgs e)
+        {
+            ExecutarSPCriacao("sp_criarModelo", cmd => {
+                cmd.Parameters.AddWithValue("@Nome", txtModeloName.Text);
+                cmd.Parameters.AddWithValue("@Tipo", txtModeloTipo.Text);
+                cmd.Parameters.AddWithValue("@Idade", int.Parse(txtModeloIdade.Text));
+                cmd.Parameters.AddWithValue("@Origem", txtModeloOrigem.Text);
+            }, "Modelo criado!");
+
+            txtModeloName.Clear(); txtModeloTipo.Clear(); txtModeloOrigem.Clear(); txtModeloIdade.Clear();
+        }
+
+        private void btnAddEstilista_Click(object sender, EventArgs e)
+        {
+            ExecutarSPCriacao("sp_criarEstilista", cmd => {
+                cmd.Parameters.AddWithValue("@Nome", txtEstilistaName.Text);
+                if (string.IsNullOrEmpty(txtEstilistaIdMarca.Text))
+                    cmd.Parameters.AddWithValue("@IdMarca", DBNull.Value);
+                else
+                    cmd.Parameters.AddWithValue("@IdMarca", int.Parse(txtEstilistaIdMarca.Text));
+            }, "Estilista criado!");
+
+            txtEstilistaName.Clear(); txtEstilistaIdMarca.Clear();
+        }
+
+        private void btnAddEvento_Click(object sender, EventArgs e)
+        {
+            ExecutarSPCriacao("sp_criarEvento", cmd => {
+                cmd.Parameters.AddWithValue("@IdMarca", int.Parse(txtEventoIdMarca.Text));
+                cmd.Parameters.AddWithValue("@Ano", int.Parse(txtEventoAno.Text));
+                cmd.Parameters.AddWithValue("@Epoca", txtEventoEpoca.Text);
+                cmd.Parameters.AddWithValue("@Local", txtEventoLocal.Text);
+                cmd.Parameters.AddWithValue("@Descricao", txtEventoDesc.Text);
+            }, "Evento criado!");
+
+            txtEventoIdMarca.Clear(); txtEventoAno.Clear(); txtEventoEpoca.Clear(); txtEventoDesc.Clear(); txtEventoLocal.Clear();
+        }
+
+        private void btnAddColecao_Click(object sender, EventArgs e)
+        {
+            ExecutarSPCriacao("sp_criarColecao", cmd => {
+                cmd.Parameters.AddWithValue("@NomeColecao", txtColecaoNome.Text);
+                cmd.Parameters.AddWithValue("@IdEvento", int.Parse(txtColecaoIdEvento.Text));
+                cmd.Parameters.AddWithValue("@IdMarca", int.Parse(txtColecaoIdMarca.Text));
+            }, "Coleção criada!");
+
+            txtColecaoIdEvento.Clear(); txtColecaoNome.Clear(); txtColecaoIdMarca.Clear();
+        }
+
+        private void ExecutarSPCriacao(string spName, Action<SqlCommand> addParameters, string successMessage)
+        {
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+                    SqlCommand cmd = new SqlCommand(spName, cn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    addParameters(cmd); 
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show(successMessage);
+                }
+                catch (Exception ex) { MessageBox.Show("Erro: " + ex.Message); }
+            }
+        }
+
+        private void RunDeleteSP(string spName, string paramName, string idValue)
+        {
+            if (string.IsNullOrEmpty(idValue)) { MessageBox.Show("Insere o ID!"); return; }
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+                    SqlCommand cmd = new SqlCommand(spName, cn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue(paramName, int.Parse(idValue));
+
+                    int rows = cmd.ExecuteNonQuery();
+                    if (rows > 0) MessageBox.Show("Eliminado com sucesso!");
+                    else MessageBox.Show("ID não encontrado.");
+                }
+                catch (Exception ex) { MessageBox.Show("Erro: " + ex.Message); }
+            }
+        }
+
+        private void btnDelMarca_Click(object sender, EventArgs e)
+        {
+            RunDeleteSP("sp_eliminarMarca", "@Id", txtDelIdMarca.Text);
+            txtDelIdMarca.Clear();
+        }
+
+        private void btnDelModelo_Click(object sender, EventArgs e)
+        {
+            RunDeleteSP("sp_eliminarModelo", "@Id", txtDelIdModelo.Text);
+            txtDelIdModelo.Clear();
+        }
+
+        private void btnDelEstilista_Click(object sender, EventArgs e)
+        {
+            RunDeleteSP("sp_eliminarEstilista", "@Id", txtDelIdEstilista.Text);
+            txtDelIdEstilista.Clear();
+        }
+
+        private void btnDelColecao_Click(object sender, EventArgs e)
+        {
+            RunDeleteSP("sp_eliminarColecao", "@Id", txtDelIdColecao.Text);
+            txtDelIdColecao.Clear();
+        }
+
+        private void btnDelEvento_Click(object sender, EventArgs e)
+        {
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+                    SqlCommand cmd = new SqlCommand("sp_eliminarEvento", cn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@IdEvento", int.Parse(txtDelEventoId.Text));
+                    cmd.Parameters.AddWithValue("@IdMarca", int.Parse(txtDelEventoIdMarca.Text));
+
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Evento eliminado!");
+
+                    txtDelEventoId.Clear();
+                    txtDelEventoIdMarca.Clear();
+                }
+                catch (Exception ex) { MessageBox.Show("Erro: " + ex.Message); }
+            }
+        }
+
     }
 }
-
