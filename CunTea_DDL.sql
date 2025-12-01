@@ -132,11 +132,11 @@ CREATE TABLE EstilistaCriaColecao(
 
 CREATE TABLE Look(
 	idLook	INT,
-	idColecao	INT,
+	idColecao	INT NOT NULL,
 	descricao	VARCHAR(100),
 	idModelo	INT,
 
-	PRIMARY KEY (idLook, idColecao),
+	PRIMARY KEY (idLook),
 	FOREIGN KEY (idColecao) REFERENCES Colecao(id),
 	FOREIGN KEY (idLook) REFERENCES Conteudo(id)
 		ON DELETE CASCADE,
@@ -147,11 +147,10 @@ CREATE TABLE Look(
 CREATE TABLE Roupa(
 	idRoupa		INT,
 	idLook		INT,
-	idColecao	INT,
 	cor			VARCHAR(30),
 	nome		VARCHAR(30),
 
-	PRIMARY KEY (idRoupa, idLook, idColecao),
-	FOREIGN KEY (idLook, idColecao) REFERENCES Look(idLook, idColecao)
+	PRIMARY KEY (idRoupa, idLook),
+	FOREIGN KEY (idLook) REFERENCES Look(idLook)
 		ON UPDATE CASCADE	ON DELETE CASCADE
 	);
