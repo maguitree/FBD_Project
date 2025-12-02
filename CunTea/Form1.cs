@@ -28,7 +28,7 @@ namespace CunTea
                 {
                     tabControl1.TabPages.Remove(tabPage2);
                 }
-                this.Text = "Fashion Manager - Visitante";
+                this.Text = "Fashion Manager";
             }
             else
             {
@@ -47,7 +47,7 @@ namespace CunTea
                 {
                     cn.Open();
 
-                    string sql = "SELECT * from Marca";
+                    string sql = "SELECT * from Modelo";
 
                     SqlCommand cmd = new SqlCommand(sql, cn);
                     SqlDataAdapter adapter = new SqlDataAdapter(cmd);

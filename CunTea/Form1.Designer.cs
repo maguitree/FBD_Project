@@ -30,6 +30,8 @@
         {
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.btnRefresh = new System.Windows.Forms.Button();
+            this.dgvFeed = new System.Windows.Forms.DataGridView();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -102,10 +104,9 @@
             this.txtColecaoIdEvento = new System.Windows.Forms.TextBox();
             this.txtColecaoNome = new System.Windows.Forms.TextBox();
             this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.dgvFeed = new System.Windows.Forms.DataGridView();
-            this.btnRefresh = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).BeginInit();
             this.tabPage2.SuspendLayout();
             this.tabControl3.SuspendLayout();
             this.removerMarca.SuspendLayout();
@@ -119,7 +120,6 @@
             this.adicionarEstilista.SuspendLayout();
             this.adicionarEvento.SuspendLayout();
             this.adicionarColecao.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -130,7 +130,7 @@
             this.tabControl1.Location = new System.Drawing.Point(-1, -1);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(803, 451);
+            this.tabControl1.Size = new System.Drawing.Size(802, 454);
             this.tabControl1.TabIndex = 1;
             // 
             // tabPage1
@@ -140,10 +140,28 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(795, 425);
+            this.tabPage1.Size = new System.Drawing.Size(794, 428);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "Feed & Trends";
             this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.Location = new System.Drawing.Point(710, 3);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(75, 23);
+            this.btnRefresh.TabIndex = 1;
+            this.btnRefresh.Text = "Refresh";
+            this.btnRefresh.UseVisualStyleBackColor = true;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            // 
+            // dgvFeed
+            // 
+            this.dgvFeed.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvFeed.Location = new System.Drawing.Point(0, 29);
+            this.dgvFeed.Name = "dgvFeed";
+            this.dgvFeed.Size = new System.Drawing.Size(799, 396);
+            this.dgvFeed.TabIndex = 0;
             // 
             // tabPage2
             // 
@@ -828,23 +846,6 @@
             this.tabPage3.Text = "Minha Área";
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
-            // dgvFeed
-            // 
-            this.dgvFeed.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvFeed.Location = new System.Drawing.Point(0, 29);
-            this.dgvFeed.Name = "dgvFeed";
-            this.dgvFeed.Size = new System.Drawing.Size(799, 396);
-            this.dgvFeed.TabIndex = 0;
-            // 
-            // btnRefresh
-            // 
-            this.btnRefresh.Location = new System.Drawing.Point(710, 3);
-            this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(75, 23);
-            this.btnRefresh.TabIndex = 1;
-            this.btnRefresh.Text = "Refresh";
-            this.btnRefresh.UseVisualStyleBackColor = true;
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -856,6 +857,7 @@
             this.Load += new System.EventHandler(this.Form1_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             this.tabControl3.ResumeLayout(false);
@@ -880,7 +882,6 @@
             this.adicionarEvento.PerformLayout();
             this.adicionarColecao.ResumeLayout(false);
             this.adicionarColecao.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).EndInit();
             this.ResumeLayout(false);
 
         }
