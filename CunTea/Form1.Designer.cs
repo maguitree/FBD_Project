@@ -28,10 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.btnRefresh = new System.Windows.Forms.Button();
-            this.dgvFeed = new System.Windows.Forms.DataGridView();
+            this.tabControl4 = new System.Windows.Forms.TabControl();
+            this.tabPage4 = new System.Windows.Forms.TabPage();
+            this.label26 = new System.Windows.Forms.Label();
+            this.dgvGeneral = new System.Windows.Forms.DataGridView();
+            this.cbTableSelector = new System.Windows.Forms.ComboBox();
+            this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.label29 = new System.Windows.Forms.Label();
+            this.cbSelectEventInfo = new System.Windows.Forms.ComboBox();
+            this.txtEventSearch = new System.Windows.Forms.TextBox();
+            this.label27 = new System.Windows.Forms.Label();
+            this.label28 = new System.Windows.Forms.Label();
+            this.dgvEventInfo = new System.Windows.Forms.DataGridView();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -104,9 +115,16 @@
             this.txtColecaoIdEvento = new System.Windows.Forms.TextBox();
             this.txtColecaoNome = new System.Windows.Forms.TextBox();
             this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.serialPort1 = new System.IO.Ports.SerialPort(this.components);
+            this.SearchEventInfoBtn = new System.Windows.Forms.Button();
+            this.tabPage6 = new System.Windows.Forms.TabPage();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).BeginInit();
+            this.tabControl4.SuspendLayout();
+            this.tabPage4.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGeneral)).BeginInit();
+            this.tabPage5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEventInfo)).BeginInit();
             this.tabPage2.SuspendLayout();
             this.tabControl3.SuspendLayout();
             this.removerMarca.SuspendLayout();
@@ -135,8 +153,7 @@
             // 
             // tabPage1
             // 
-            this.tabPage1.Controls.Add(this.btnRefresh);
-            this.tabPage1.Controls.Add(this.dgvFeed);
+            this.tabPage1.Controls.Add(this.tabControl4);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
@@ -145,23 +162,122 @@
             this.tabPage1.Text = "Feed & Trends";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
-            // btnRefresh
+            // tabControl4
             // 
-            this.btnRefresh.Location = new System.Drawing.Point(710, 3);
-            this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(75, 23);
-            this.btnRefresh.TabIndex = 1;
-            this.btnRefresh.Text = "Refresh";
-            this.btnRefresh.UseVisualStyleBackColor = true;
-            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            this.tabControl4.Controls.Add(this.tabPage4);
+            this.tabControl4.Controls.Add(this.tabPage5);
+            this.tabControl4.Controls.Add(this.tabPage6);
+            this.tabControl4.Location = new System.Drawing.Point(9, 6);
+            this.tabControl4.Name = "tabControl4";
+            this.tabControl4.SelectedIndex = 0;
+            this.tabControl4.Size = new System.Drawing.Size(776, 416);
+            this.tabControl4.TabIndex = 0;
             // 
-            // dgvFeed
+            // tabPage4
             // 
-            this.dgvFeed.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvFeed.Location = new System.Drawing.Point(0, 29);
-            this.dgvFeed.Name = "dgvFeed";
-            this.dgvFeed.Size = new System.Drawing.Size(799, 396);
-            this.dgvFeed.TabIndex = 0;
+            this.tabPage4.Controls.Add(this.label26);
+            this.tabPage4.Controls.Add(this.dgvGeneral);
+            this.tabPage4.Controls.Add(this.cbTableSelector);
+            this.tabPage4.Location = new System.Drawing.Point(4, 22);
+            this.tabPage4.Name = "tabPage4";
+            this.tabPage4.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage4.Size = new System.Drawing.Size(768, 390);
+            this.tabPage4.TabIndex = 0;
+            this.tabPage4.Text = "General";
+            this.tabPage4.UseVisualStyleBackColor = true;
+            // 
+            // label26
+            // 
+            this.label26.AutoSize = true;
+            this.label26.Location = new System.Drawing.Point(6, 9);
+            this.label26.Name = "label26";
+            this.label26.Size = new System.Drawing.Size(54, 13);
+            this.label26.TabIndex = 3;
+            this.label26.Text = "Show me:";
+            // 
+            // dgvGeneral
+            // 
+            this.dgvGeneral.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvGeneral.Location = new System.Drawing.Point(6, 33);
+            this.dgvGeneral.Name = "dgvGeneral";
+            this.dgvGeneral.Size = new System.Drawing.Size(756, 351);
+            this.dgvGeneral.TabIndex = 2;
+            // 
+            // cbTableSelector
+            // 
+            this.cbTableSelector.FormattingEnabled = true;
+            this.cbTableSelector.Location = new System.Drawing.Point(63, 6);
+            this.cbTableSelector.Name = "cbTableSelector";
+            this.cbTableSelector.Size = new System.Drawing.Size(121, 21);
+            this.cbTableSelector.TabIndex = 1;
+            this.cbTableSelector.SelectedIndexChanged += new System.EventHandler(this.cbTableSelector_SelectedIndexChanged);
+            // 
+            // tabPage5
+            // 
+            this.tabPage5.Controls.Add(this.SearchEventInfoBtn);
+            this.tabPage5.Controls.Add(this.label29);
+            this.tabPage5.Controls.Add(this.cbSelectEventInfo);
+            this.tabPage5.Controls.Add(this.txtEventSearch);
+            this.tabPage5.Controls.Add(this.label27);
+            this.tabPage5.Controls.Add(this.label28);
+            this.tabPage5.Controls.Add(this.dgvEventInfo);
+            this.tabPage5.Location = new System.Drawing.Point(4, 22);
+            this.tabPage5.Name = "tabPage5";
+            this.tabPage5.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage5.Size = new System.Drawing.Size(768, 390);
+            this.tabPage5.TabIndex = 1;
+            this.tabPage5.Text = "Events";
+            this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // label29
+            // 
+            this.label29.AutoSize = true;
+            this.label29.Location = new System.Drawing.Point(203, 9);
+            this.label29.Name = "label29";
+            this.label29.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.label29.Size = new System.Drawing.Size(54, 13);
+            this.label29.TabIndex = 9;
+            this.label29.Text = "Show me:";
+            // 
+            // cbSelectEventInfo
+            // 
+            this.cbSelectEventInfo.FormattingEnabled = true;
+            this.cbSelectEventInfo.Location = new System.Drawing.Point(263, 6);
+            this.cbSelectEventInfo.Name = "cbSelectEventInfo";
+            this.cbSelectEventInfo.Size = new System.Drawing.Size(121, 21);
+            this.cbSelectEventInfo.TabIndex = 8;
+            // 
+            // txtEventSearch
+            // 
+            this.txtEventSearch.Location = new System.Drawing.Point(84, 6);
+            this.txtEventSearch.Name = "txtEventSearch";
+            this.txtEventSearch.Size = new System.Drawing.Size(100, 20);
+            this.txtEventSearch.TabIndex = 7;
+            // 
+            // label27
+            // 
+            this.label27.AutoSize = true;
+            this.label27.Location = new System.Drawing.Point(305, 14);
+            this.label27.Name = "label27";
+            this.label27.Size = new System.Drawing.Size(0, 13);
+            this.label27.TabIndex = 6;
+            // 
+            // label28
+            // 
+            this.label28.AutoSize = true;
+            this.label28.Location = new System.Drawing.Point(6, 9);
+            this.label28.Name = "label28";
+            this.label28.Size = new System.Drawing.Size(72, 13);
+            this.label28.TabIndex = 4;
+            this.label28.Text = "Search Event";
+            // 
+            // dgvEventInfo
+            // 
+            this.dgvEventInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvEventInfo.Location = new System.Drawing.Point(6, 33);
+            this.dgvEventInfo.Name = "dgvEventInfo";
+            this.dgvEventInfo.Size = new System.Drawing.Size(756, 351);
+            this.dgvEventInfo.TabIndex = 3;
             // 
             // tabPage2
             // 
@@ -172,7 +288,7 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 22);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(795, 425);
+            this.tabPage2.Size = new System.Drawing.Size(794, 428);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Gestão";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -841,10 +957,30 @@
             this.tabPage3.Location = new System.Drawing.Point(4, 22);
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage3.Size = new System.Drawing.Size(795, 425);
+            this.tabPage3.Size = new System.Drawing.Size(794, 428);
             this.tabPage3.TabIndex = 2;
             this.tabPage3.Text = "Minha Área";
             this.tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // SearchEventInfoBtn
+            // 
+            this.SearchEventInfoBtn.Location = new System.Drawing.Point(687, 4);
+            this.SearchEventInfoBtn.Name = "SearchEventInfoBtn";
+            this.SearchEventInfoBtn.Size = new System.Drawing.Size(75, 23);
+            this.SearchEventInfoBtn.TabIndex = 10;
+            this.SearchEventInfoBtn.Text = "Search";
+            this.SearchEventInfoBtn.UseVisualStyleBackColor = true;
+            this.SearchEventInfoBtn.Click += new System.EventHandler(this.btnSearchEventInfo_Click);
+            // 
+            // tabPage6
+            // 
+            this.tabPage6.Location = new System.Drawing.Point(4, 22);
+            this.tabPage6.Name = "tabPage6";
+            this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage6.Size = new System.Drawing.Size(768, 390);
+            this.tabPage6.TabIndex = 2;
+            this.tabPage6.Text = "tabPage6";
+            this.tabPage6.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -857,7 +993,13 @@
             this.Load += new System.EventHandler(this.Form1_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvFeed)).EndInit();
+            this.tabControl4.ResumeLayout(false);
+            this.tabPage4.ResumeLayout(false);
+            this.tabPage4.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGeneral)).EndInit();
+            this.tabPage5.ResumeLayout(false);
+            this.tabPage5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEventInfo)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             this.tabControl3.ResumeLayout(false);
@@ -961,8 +1103,21 @@
         private System.Windows.Forms.TextBox txtDelIdColecao;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.TextBox txtDelEventoIdMarca;
-        private System.Windows.Forms.DataGridView dgvFeed;
-        private System.Windows.Forms.Button btnRefresh;
+        private System.Windows.Forms.TabControl tabControl4;
+        private System.Windows.Forms.TabPage tabPage4;
+        private System.Windows.Forms.TabPage tabPage5;
+        private System.Windows.Forms.DataGridView dgvGeneral;
+        private System.Windows.Forms.ComboBox cbTableSelector;
+        private System.Windows.Forms.Label label26;
+        private System.Windows.Forms.Label label28;
+        private System.Windows.Forms.DataGridView dgvEventInfo;
+        private System.Windows.Forms.Label label27;
+        private System.IO.Ports.SerialPort serialPort1;
+        private System.Windows.Forms.TextBox txtEventSearch;
+        private System.Windows.Forms.ComboBox cbSelectEventInfo;
+        private System.Windows.Forms.Label label29;
+        private System.Windows.Forms.Button SearchEventInfoBtn;
+        private System.Windows.Forms.TabPage tabPage6;
     }
 }
 

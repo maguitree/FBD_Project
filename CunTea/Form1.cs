@@ -35,39 +35,206 @@ namespace CunTea
                 this.Text = "Fashion Manager - Administrador";
             }
 
-            CarregarDadosFeed();
+            // CarregarDadosFeed();
+            LoadGeneralOptions();
+
+            txtEventSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            txtEventSearch.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            LoadEventAutoComplete();
+            LoadEventInfoOptions();
+          
         }
-        private void CarregarDadosFeed()
+
+
+
+        /*=================== 
+         * 
+         * GENERAL FEED 
+         * 
+         ===================*/
+        private void LoadGeneralOptions()
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+            cbTableSelector.Items.Clear();
+            cbTableSelector.Items.Add("Events");
+            cbTableSelector.Items.Add("Brands");
+            cbTableSelector.Items.Add("Models");
+            cbTableSelector.Items.Add("Collections");
+            cbTableSelector.Items.Add("Stylists");
+
+            cbTableSelector.SelectedIndex = 0; // optional: default selection
+        }
+
+        private void LoadGeneralData(string selected)
+        {
+            string sql = "";
+            switch (selected)
+            {
+                case "Events":
+                    sql = "SELECT * FROM Evento"; 
+                    break;
+                case "Brands":
+                    sql = "SELECT * FROM Marca";
+                    break;
+                case "Models":
+                    sql = "SELECT * FROM Modelo";
+                    break;
+                case "Collections":
+                    sql = "SELECT * FROM Colecao";
+                    break;
+                case "Stylists":
+                    sql = "SELECT * FROM Estilista";
+                    break;
+                default:
+                    return;
+            }
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
+        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
                 {
                     cn.Open();
-
-                    string sql = "SELECT * from Modelo";
-
-                    SqlCommand cmd = new SqlCommand(sql, cn);
-                    SqlDataAdapter adapter = new SqlDataAdapter(cmd);
+                    SqlDataAdapter da = new SqlDataAdapter(sql, cn);
                     DataTable dt = new DataTable();
-
-                    adapter.Fill(dt);
-
-                    dgvFeed.DataSource = dt;
+                    da.Fill(dt);
+                    dgvGeneral.DataSource = dt;
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Erro ao carregar feed: " + ex.Message);
+                    MessageBox.Show("Erro ao carregar dados: " + ex.Message);
                 }
             }
         }
 
-        private void btnRefresh_Click(object sender, EventArgs e)
+        private void cbTableSelector_SelectedIndexChanged(object sender, EventArgs e)
         {
-            CarregarDadosFeed(); 
+            if (cbTableSelector.SelectedItem != null)
+            {
+                LoadGeneralData(cbTableSelector.SelectedItem.ToString());
+            }
         }
+
+
+        /*=================== 
+         * 
+         * EVENTS FEED
+         * 
+         ===================*/
+
+        private void LoadEventAutoComplete()
+        {
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand("SELECT descricao FROM Evento", cn);
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                AutoCompleteStringCollection collection = new AutoCompleteStringCollection();
+                while (reader.Read())
+                {
+                    collection.Add(reader["descricao"].ToString());
+                }
+
+                txtEventSearch.AutoCompleteCustomSource = collection;
+            }
+        }
+
+        private void LoadEventInfoOptions()
+        {
+            cbSelectEventInfo.Items.Clear();
+            cbSelectEventInfo.Items.Add("Modelos");
+            cbSelectEventInfo.Items.Add("Coleções");
+            cbSelectEventInfo.Items.Add("Looks");
+            cbSelectEventInfo.Items.Add("Roupas");
+            cbSelectEventInfo.Items.Add("Estilistas");
+
+            cbSelectEventInfo.SelectedIndex = 0; // default selection
+        }
+
+        private void SearchEventInfo(string eventName, string infoType)
+        {
+            string sql = "";
+
+            // Map ComboBox selection to SQL or view
+            switch (infoType)
+            {
+                case "Modelos":
+                    sql = @"SELECT descricao AS Evento, nome AS Modelo
+                            FROM ModeloEvento
+                            WHERE descricao LIKE @eventName";
+                    break;
+
+                case "Coleções":
+                    sql = @"SELECT descricao AS Evento, nome AS Coleção
+                            FROM ColecaoEvento
+                            WHERE descricao LIKE @eventName
+                            ";
+                    break;
+                case "Looks":
+                    sql = @"";
+                    break;
+                case "Roupas":
+                    sql = @"";
+                    break;
+                case "Estilistas":
+                    sql = @"SELECT descricao AS Evento, nome AS Estilista
+                            FROM EstilistaEvento
+                            WHERE descricao LIKE @eventName
+                            ";
+                    break;
+                default:
+                    return;
+            }
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
+        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+                    SqlCommand cmd = new SqlCommand(sql, cn);
+                    cmd.Parameters.AddWithValue("@eventName", "%" + eventName + "%");
+
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    dgvEventInfo.DataSource = dt;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Erro ao carregar dados: " + ex.Message);
+                }
+            }
+        }
+
+
+        private void btnSearchEventInfo_Click(object sender, EventArgs e)
+        {
+            string eventName = txtEventSearch.Text.Trim();
+            string infoType = cbSelectEventInfo.SelectedItem?.ToString();
+
+            // Validate input before searching
+            if (string.IsNullOrEmpty(eventName))
+            {
+                MessageBox.Show("Please enter an event name.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(infoType))
+            {
+                MessageBox.Show("Please select the type of info to display.");
+                return;
+            }
+
+            // Run the search
+            SearchEventInfo(eventName, infoType);
+        }
+
 
         private void btnAddMarca_Click(object sender, EventArgs e)
         {
@@ -218,6 +385,5 @@ namespace CunTea
                 catch (Exception ex) { MessageBox.Show("Erro: " + ex.Message); }
             }
         }
-
     }
 }
