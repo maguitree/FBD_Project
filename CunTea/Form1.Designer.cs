@@ -44,6 +44,10 @@
             this.label27 = new System.Windows.Forms.Label();
             this.label28 = new System.Windows.Forms.Label();
             this.dgvEventInfo = new System.Windows.Forms.DataGridView();
+            this.tabPage8 = new System.Windows.Forms.TabPage();
+            this.txtSearchBrand = new System.Windows.Forms.TextBox();
+            this.label39 = new System.Windows.Forms.Label();
+            this.dgvBrandInfo = new System.Windows.Forms.DataGridView();
             this.tabPage6 = new System.Windows.Forms.TabPage();
             this.FollowModelBtn = new System.Windows.Forms.Button();
             this.label32 = new System.Windows.Forms.Label();
@@ -53,6 +57,20 @@
             this.txtModelSearch = new System.Windows.Forms.TextBox();
             this.label30 = new System.Windows.Forms.Label();
             this.dgvModelInfo = new System.Windows.Forms.DataGridView();
+            this.tabPage7 = new System.Windows.Forms.TabPage();
+            this.FollowStylistBtn = new System.Windows.Forms.Button();
+            this.label38 = new System.Windows.Forms.Label();
+            this.LikeLookBtn = new System.Windows.Forms.Button();
+            this.label37 = new System.Windows.Forms.Label();
+            this.LikeCollectionBtn = new System.Windows.Forms.Button();
+            this.label36 = new System.Windows.Forms.Label();
+            this.SearchCollectionInfoBtn = new System.Windows.Forms.Button();
+            this.label35 = new System.Windows.Forms.Label();
+            this.cbSelectCollectionInfo = new System.Windows.Forms.ComboBox();
+            this.label34 = new System.Windows.Forms.Label();
+            this.txtCollectionSearch = new System.Windows.Forms.TextBox();
+            this.label33 = new System.Windows.Forms.Label();
+            this.dgvCollectionInfo = new System.Windows.Forms.DataGridView();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -126,6 +144,11 @@
             this.txtColecaoNome = new System.Windows.Forms.TextBox();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.serialPort1 = new System.IO.Ports.SerialPort(this.components);
+            this.label40 = new System.Windows.Forms.Label();
+            this.label41 = new System.Windows.Forms.Label();
+            this.cbSelectBrandInfo = new System.Windows.Forms.ComboBox();
+            this.SearchBrandInfo = new System.Windows.Forms.Button();
+            this.FollowBrandBtn = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabControl4.SuspendLayout();
@@ -133,8 +156,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvGeneral)).BeginInit();
             this.tabPage5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEventInfo)).BeginInit();
+            this.tabPage8.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvBrandInfo)).BeginInit();
             this.tabPage6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvModelInfo)).BeginInit();
+            this.tabPage7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCollectionInfo)).BeginInit();
             this.tabPage2.SuspendLayout();
             this.tabControl3.SuspendLayout();
             this.removerMarca.SuspendLayout();
@@ -176,7 +203,9 @@
             // 
             this.tabControl4.Controls.Add(this.tabPage4);
             this.tabControl4.Controls.Add(this.tabPage5);
+            this.tabControl4.Controls.Add(this.tabPage8);
             this.tabControl4.Controls.Add(this.tabPage6);
+            this.tabControl4.Controls.Add(this.tabPage7);
             this.tabControl4.Location = new System.Drawing.Point(9, 6);
             this.tabControl4.Name = "tabControl4";
             this.tabControl4.SelectedIndex = 0;
@@ -299,6 +328,48 @@
             this.dgvEventInfo.Size = new System.Drawing.Size(756, 351);
             this.dgvEventInfo.TabIndex = 3;
             // 
+            // tabPage8
+            // 
+            this.tabPage8.Controls.Add(this.FollowBrandBtn);
+            this.tabPage8.Controls.Add(this.SearchBrandInfo);
+            this.tabPage8.Controls.Add(this.cbSelectBrandInfo);
+            this.tabPage8.Controls.Add(this.label41);
+            this.tabPage8.Controls.Add(this.label40);
+            this.tabPage8.Controls.Add(this.txtSearchBrand);
+            this.tabPage8.Controls.Add(this.label39);
+            this.tabPage8.Controls.Add(this.dgvBrandInfo);
+            this.tabPage8.Location = new System.Drawing.Point(4, 22);
+            this.tabPage8.Name = "tabPage8";
+            this.tabPage8.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage8.Size = new System.Drawing.Size(768, 390);
+            this.tabPage8.TabIndex = 4;
+            this.tabPage8.Text = "Brands";
+            this.tabPage8.UseVisualStyleBackColor = true;
+            // 
+            // txtSearchBrand
+            // 
+            this.txtSearchBrand.Location = new System.Drawing.Point(85, 6);
+            this.txtSearchBrand.Name = "txtSearchBrand";
+            this.txtSearchBrand.Size = new System.Drawing.Size(100, 20);
+            this.txtSearchBrand.TabIndex = 9;
+            // 
+            // label39
+            // 
+            this.label39.AutoSize = true;
+            this.label39.Location = new System.Drawing.Point(6, 9);
+            this.label39.Name = "label39";
+            this.label39.Size = new System.Drawing.Size(72, 13);
+            this.label39.TabIndex = 6;
+            this.label39.Text = "Search Brand";
+            // 
+            // dgvBrandInfo
+            // 
+            this.dgvBrandInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvBrandInfo.Location = new System.Drawing.Point(6, 65);
+            this.dgvBrandInfo.Name = "dgvBrandInfo";
+            this.dgvBrandInfo.Size = new System.Drawing.Size(756, 319);
+            this.dgvBrandInfo.TabIndex = 5;
+            // 
             // tabPage6
             // 
             this.tabPage6.Controls.Add(this.FollowModelBtn);
@@ -387,6 +458,147 @@
             this.dgvModelInfo.Name = "dgvModelInfo";
             this.dgvModelInfo.Size = new System.Drawing.Size(756, 319);
             this.dgvModelInfo.TabIndex = 4;
+            // 
+            // tabPage7
+            // 
+            this.tabPage7.Controls.Add(this.FollowStylistBtn);
+            this.tabPage7.Controls.Add(this.label38);
+            this.tabPage7.Controls.Add(this.LikeLookBtn);
+            this.tabPage7.Controls.Add(this.label37);
+            this.tabPage7.Controls.Add(this.LikeCollectionBtn);
+            this.tabPage7.Controls.Add(this.label36);
+            this.tabPage7.Controls.Add(this.SearchCollectionInfoBtn);
+            this.tabPage7.Controls.Add(this.label35);
+            this.tabPage7.Controls.Add(this.cbSelectCollectionInfo);
+            this.tabPage7.Controls.Add(this.label34);
+            this.tabPage7.Controls.Add(this.txtCollectionSearch);
+            this.tabPage7.Controls.Add(this.label33);
+            this.tabPage7.Controls.Add(this.dgvCollectionInfo);
+            this.tabPage7.Location = new System.Drawing.Point(4, 22);
+            this.tabPage7.Name = "tabPage7";
+            this.tabPage7.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage7.Size = new System.Drawing.Size(768, 390);
+            this.tabPage7.TabIndex = 3;
+            this.tabPage7.Text = "Collections";
+            this.tabPage7.UseVisualStyleBackColor = true;
+            // 
+            // FollowStylistBtn
+            // 
+            this.FollowStylistBtn.Location = new System.Drawing.Point(372, 33);
+            this.FollowStylistBtn.Name = "FollowStylistBtn";
+            this.FollowStylistBtn.Size = new System.Drawing.Size(39, 23);
+            this.FollowStylistBtn.TabIndex = 21;
+            this.FollowStylistBtn.Text = " 👤+";
+            this.FollowStylistBtn.UseVisualStyleBackColor = true;
+            this.FollowStylistBtn.Click += new System.EventHandler(this.btnFollowEstilista_Click);
+            // 
+            // label38
+            // 
+            this.label38.AutoSize = true;
+            this.label38.Location = new System.Drawing.Point(299, 38);
+            this.label38.Name = "label38";
+            this.label38.Size = new System.Drawing.Size(67, 13);
+            this.label38.TabIndex = 20;
+            this.label38.Text = "Follow Stylist";
+            // 
+            // LikeLookBtn
+            // 
+            this.LikeLookBtn.Location = new System.Drawing.Point(232, 33);
+            this.LikeLookBtn.Name = "LikeLookBtn";
+            this.LikeLookBtn.Size = new System.Drawing.Size(27, 23);
+            this.LikeLookBtn.TabIndex = 19;
+            this.LikeLookBtn.Text = " ♡";
+            this.LikeLookBtn.UseVisualStyleBackColor = true;
+            this.LikeLookBtn.Click += new System.EventHandler(this.btnLikeLook_Click);
+            // 
+            // label37
+            // 
+            this.label37.AutoSize = true;
+            this.label37.Location = new System.Drawing.Point(172, 38);
+            this.label37.Name = "label37";
+            this.label37.Size = new System.Drawing.Size(54, 13);
+            this.label37.TabIndex = 18;
+            this.label37.Text = "Like Look";
+            // 
+            // LikeCollectionBtn
+            // 
+            this.LikeCollectionBtn.Location = new System.Drawing.Point(88, 33);
+            this.LikeCollectionBtn.Name = "LikeCollectionBtn";
+            this.LikeCollectionBtn.Size = new System.Drawing.Size(27, 23);
+            this.LikeCollectionBtn.TabIndex = 17;
+            this.LikeCollectionBtn.Text = " ♡";
+            this.LikeCollectionBtn.UseVisualStyleBackColor = true;
+            this.LikeCollectionBtn.Click += new System.EventHandler(this.btnLikeCollection_Click);
+            // 
+            // label36
+            // 
+            this.label36.AutoSize = true;
+            this.label36.Location = new System.Drawing.Point(6, 38);
+            this.label36.Name = "label36";
+            this.label36.Size = new System.Drawing.Size(76, 13);
+            this.label36.TabIndex = 16;
+            this.label36.Text = "Like Collection";
+            // 
+            // SearchCollectionInfoBtn
+            // 
+            this.SearchCollectionInfoBtn.Location = new System.Drawing.Point(687, 33);
+            this.SearchCollectionInfoBtn.Name = "SearchCollectionInfoBtn";
+            this.SearchCollectionInfoBtn.Size = new System.Drawing.Size(75, 23);
+            this.SearchCollectionInfoBtn.TabIndex = 15;
+            this.SearchCollectionInfoBtn.Text = "Search";
+            this.SearchCollectionInfoBtn.UseVisualStyleBackColor = true;
+            this.SearchCollectionInfoBtn.Click += new System.EventHandler(this.btnSearchCollectionInfo_Click);
+            // 
+            // label35
+            // 
+            this.label35.AutoSize = true;
+            this.label35.Location = new System.Drawing.Point(9, 43);
+            this.label35.Name = "label35";
+            this.label35.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.label35.Size = new System.Drawing.Size(0, 13);
+            this.label35.TabIndex = 14;
+            // 
+            // cbSelectCollectionInfo
+            // 
+            this.cbSelectCollectionInfo.FormattingEnabled = true;
+            this.cbSelectCollectionInfo.Location = new System.Drawing.Point(278, 6);
+            this.cbSelectCollectionInfo.Name = "cbSelectCollectionInfo";
+            this.cbSelectCollectionInfo.Size = new System.Drawing.Size(121, 21);
+            this.cbSelectCollectionInfo.TabIndex = 12;
+            // 
+            // label34
+            // 
+            this.label34.AutoSize = true;
+            this.label34.Location = new System.Drawing.Point(218, 9);
+            this.label34.Name = "label34";
+            this.label34.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.label34.Size = new System.Drawing.Size(54, 13);
+            this.label34.TabIndex = 11;
+            this.label34.Text = "Show me:";
+            // 
+            // txtCollectionSearch
+            // 
+            this.txtCollectionSearch.Location = new System.Drawing.Point(102, 6);
+            this.txtCollectionSearch.Name = "txtCollectionSearch";
+            this.txtCollectionSearch.Size = new System.Drawing.Size(100, 20);
+            this.txtCollectionSearch.TabIndex = 9;
+            // 
+            // label33
+            // 
+            this.label33.AutoSize = true;
+            this.label33.Location = new System.Drawing.Point(6, 9);
+            this.label33.Name = "label33";
+            this.label33.Size = new System.Drawing.Size(90, 13);
+            this.label33.TabIndex = 6;
+            this.label33.Text = "Search Collection";
+            // 
+            // dgvCollectionInfo
+            // 
+            this.dgvCollectionInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCollectionInfo.Location = new System.Drawing.Point(6, 65);
+            this.dgvCollectionInfo.Name = "dgvCollectionInfo";
+            this.dgvCollectionInfo.Size = new System.Drawing.Size(756, 319);
+            this.dgvCollectionInfo.TabIndex = 5;
             // 
             // tabPage2
             // 
@@ -1071,6 +1283,53 @@
             this.tabPage3.Text = "Minha Área";
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
+            // label40
+            // 
+            this.label40.AutoSize = true;
+            this.label40.Location = new System.Drawing.Point(6, 36);
+            this.label40.Name = "label40";
+            this.label40.Size = new System.Drawing.Size(179, 13);
+            this.label40.TabIndex = 14;
+            this.label40.Text = "Did you like this brand? Follow them!";
+            // 
+            // label41
+            // 
+            this.label41.AutoSize = true;
+            this.label41.Location = new System.Drawing.Point(204, 9);
+            this.label41.Name = "label41";
+            this.label41.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.label41.Size = new System.Drawing.Size(54, 13);
+            this.label41.TabIndex = 15;
+            this.label41.Text = "Show me:";
+            // 
+            // cbSelectBrandInfo
+            // 
+            this.cbSelectBrandInfo.FormattingEnabled = true;
+            this.cbSelectBrandInfo.Location = new System.Drawing.Point(264, 6);
+            this.cbSelectBrandInfo.Name = "cbSelectBrandInfo";
+            this.cbSelectBrandInfo.Size = new System.Drawing.Size(121, 21);
+            this.cbSelectBrandInfo.TabIndex = 16;
+            // 
+            // SearchBrandInfo
+            // 
+            this.SearchBrandInfo.Location = new System.Drawing.Point(687, 36);
+            this.SearchBrandInfo.Name = "SearchBrandInfo";
+            this.SearchBrandInfo.Size = new System.Drawing.Size(75, 23);
+            this.SearchBrandInfo.TabIndex = 17;
+            this.SearchBrandInfo.Text = "Search";
+            this.SearchBrandInfo.UseVisualStyleBackColor = true;
+            this.SearchBrandInfo.Click += new System.EventHandler(this.btnSearchMarcaInfo_Click);
+            // 
+            // FollowBrandBtn
+            // 
+            this.FollowBrandBtn.Location = new System.Drawing.Point(191, 31);
+            this.FollowBrandBtn.Name = "FollowBrandBtn";
+            this.FollowBrandBtn.Size = new System.Drawing.Size(44, 23);
+            this.FollowBrandBtn.TabIndex = 18;
+            this.FollowBrandBtn.Text = "👤+";
+            this.FollowBrandBtn.UseVisualStyleBackColor = true;
+            this.FollowBrandBtn.Click += new System.EventHandler(this.btnFollowMarca_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1089,9 +1348,15 @@
             this.tabPage5.ResumeLayout(false);
             this.tabPage5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEventInfo)).EndInit();
+            this.tabPage8.ResumeLayout(false);
+            this.tabPage8.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvBrandInfo)).EndInit();
             this.tabPage6.ResumeLayout(false);
             this.tabPage6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvModelInfo)).EndInit();
+            this.tabPage7.ResumeLayout(false);
+            this.tabPage7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvCollectionInfo)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             this.tabControl3.ResumeLayout(false);
@@ -1218,6 +1483,29 @@
         private System.Windows.Forms.DataGridView dgvModelInfo;
         private System.Windows.Forms.Button FollowModelBtn;
         private System.Windows.Forms.Label label32;
+        private System.Windows.Forms.TabPage tabPage7;
+        private System.Windows.Forms.DataGridView dgvCollectionInfo;
+        private System.Windows.Forms.Button SearchCollectionInfoBtn;
+        private System.Windows.Forms.Label label35;
+        private System.Windows.Forms.ComboBox cbSelectCollectionInfo;
+        private System.Windows.Forms.Label label34;
+        private System.Windows.Forms.TextBox txtCollectionSearch;
+        private System.Windows.Forms.Label label33;
+        private System.Windows.Forms.Label label36;
+        private System.Windows.Forms.Button LikeCollectionBtn;
+        private System.Windows.Forms.Button FollowStylistBtn;
+        private System.Windows.Forms.Label label38;
+        private System.Windows.Forms.Button LikeLookBtn;
+        private System.Windows.Forms.Label label37;
+        private System.Windows.Forms.TabPage tabPage8;
+        private System.Windows.Forms.TextBox txtSearchBrand;
+        private System.Windows.Forms.Label label39;
+        private System.Windows.Forms.DataGridView dgvBrandInfo;
+        private System.Windows.Forms.Button FollowBrandBtn;
+        private System.Windows.Forms.Button SearchBrandInfo;
+        private System.Windows.Forms.ComboBox cbSelectBrandInfo;
+        private System.Windows.Forms.Label label41;
+        private System.Windows.Forms.Label label40;
     }
 }
 

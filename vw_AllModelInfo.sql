@@ -1,10 +1,9 @@
-
 GO
-CREATE VIEW AllModelInfo AS
+CREATE OR ALTER VIEW AllModelInfo AS
 SELECT 
     Modelo.id,
     Modelo.nome,  
-	Seguivel.followers AS Followers,
+	ModelFollowers.Followers AS Followers,
     Marca.nome AS Marca,
     Evento.descricao AS Evento,
     Colecao.nome AS Coleção,        
@@ -20,5 +19,5 @@ JOIN Evento ON Evento.idEvento = Colecao.idEvento
 JOIN Marca ON Evento.idMarca = Marca.id
 JOIN EstilistaCriaColecao ON EstilistaCriaColecao.idColecao = Colecao.id
 JOIN Estilista ON Estilista.id = EstilistaCriaColecao.idEstilista
-JOIN Seguivel ON Seguivel.id = Modelo.id;
+JOIN ModelFollowers ON Modelo.id = ModelFollowers.id
 GO
