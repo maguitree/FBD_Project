@@ -48,6 +48,7 @@ namespace CunTea
 
                         Form1 formPrincipal = new Form1();
                         formPrincipal.IsAdmin = eAdmin;
+                        formPrincipal.CurrentUser = txtUser.Text;
                         formPrincipal.ShowDialog();
 
                         this.Close(); 

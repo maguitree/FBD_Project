@@ -1,19 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
 
 namespace CunTea
 {
     public partial class Form1 : Form
     {
         public bool IsAdmin = false;
+        public string CurrentUser { get; set; } = "";
 
         public Form1()
         {
@@ -38,11 +40,18 @@ namespace CunTea
             // CarregarDadosFeed();
             LoadGeneralOptions();
 
+            //Event Info
             txtEventSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             txtEventSearch.AutoCompleteSource = AutoCompleteSource.CustomSource;
             LoadEventAutoComplete();
             LoadEventInfoOptions();
-          
+
+            //Model Info
+
+            txtModelSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            txtModelSearch.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            LoadModelAutoComplete();
+            LoadModelInfoOptions();
         }
 
 
@@ -150,6 +159,7 @@ namespace CunTea
             cbSelectEventInfo.Items.Add("Looks");
             cbSelectEventInfo.Items.Add("Roupas");
             cbSelectEventInfo.Items.Add("Estilistas");
+            cbSelectEventInfo.Items.Add("All");
 
             cbSelectEventInfo.SelectedIndex = 0; // default selection
         }
@@ -174,10 +184,14 @@ namespace CunTea
                             ";
                     break;
                 case "Looks":
-                    sql = @"";
+                    sql = @"SELECT descricao AS Evento, look
+                            FROM LookEvento
+                            WHERE descricao LIKE @eventName";
                     break;
                 case "Roupas":
-                    sql = @"";
+                    sql = @"SELECT descricao AS Evento, nome AS Roupa
+                            FROM RoupaEvento
+                            WHERE descricao LIKE @eventName";
                     break;
                 case "Estilistas":
                     sql = @"SELECT descricao AS Evento, nome AS Estilista
@@ -185,8 +199,18 @@ namespace CunTea
                             WHERE descricao LIKE @eventName
                             ";
                     break;
+                case "All":
+                    sql = @"SELECT descricao AS Evento, Modelo, Coleção, Look, Roupa, Estilista
+                            FROM AllEventInfo
+                            WHERE descricao LIKE @eventName
+                            ";
+                    break;
                 default:
-                    return;
+                    sql = @"SELECT descricao AS Evento, Modelo, Coleção, Look, Roupa, Estilista
+                            FROM AllEventInfo
+                            WHERE descricao LIKE @eventName
+                            ";
+                    break;
             }
 
             string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
@@ -234,6 +258,204 @@ namespace CunTea
             // Run the search
             SearchEventInfo(eventName, infoType);
         }
+
+
+
+        /*=================== 
+         * 
+         * MODELS FEED
+         * 
+         ===================*/
+
+        private void LoadModelAutoComplete()
+        {
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101; Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand("SELECT nome FROM Modelo", cn);
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                AutoCompleteStringCollection collection = new AutoCompleteStringCollection();
+                while (reader.Read())
+                {
+                    collection.Add(reader["nome"].ToString());
+                }
+
+                txtModelSearch.AutoCompleteCustomSource = collection;
+            }
+        }
+
+        private void LoadModelInfoOptions()
+        {
+            cbSelectModelInfo.Items.Clear();
+            cbSelectModelInfo.Items.Add("Eventos");
+            cbSelectModelInfo.Items.Add("Coleções");
+            cbSelectModelInfo.Items.Add("Looks");
+            cbSelectModelInfo.Items.Add("Roupas");
+            cbSelectModelInfo.Items.Add("Marcas");
+            cbSelectModelInfo.Items.Add("All");
+
+            cbSelectModelInfo.SelectedIndex = 0;
+        }
+
+        private void SearchModelInfo(string modelName, string infoType)
+        {
+            string sql = "";
+
+            switch (infoType)
+            {
+                case "Eventos":
+                    sql = @"SELECT nome AS Modelo, descricao AS Evento
+                    FROM ModeloEvento
+                    WHERE nome LIKE @modelName";
+                    break;
+
+                case "Coleções":
+                    sql = @"SELECT nome AS Modelo, Coleção
+                    FROM ModeloColecao
+                    WHERE nome LIKE @modelName";
+                    break;
+
+                case "Looks":
+                    sql = @"SELECT nome AS Modelo, Look
+                    FROM ModeloLook
+                    WHERE nome LIKE @modelName";
+                    break;
+
+                case "Roupas":
+                    sql = @"SELECT nome AS Modelo, Roupa
+                    FROM ModeloRoupa
+                    WHERE nome LIKE @modelName";
+                    break;
+
+                case "Marcas":
+                    sql = @"SELECT nome AS Modelo, Marca
+                    FROM ModeloMarca
+                    WHERE nome LIKE @modelName";
+                    break;
+
+                case "All":
+                    sql = @"SELECT nome AS Modelo, Followers, Marca, Evento, Coleção, Look, Roupa, Estilista
+                    FROM AllModelInfo
+                    WHERE nome LIKE @modelName";
+                    break;
+            }
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                cn.Open();
+                SqlCommand cmd = new SqlCommand(sql, cn);
+                cmd.Parameters.AddWithValue("@modelName", "%" + modelName + "%");
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                dgvModelInfo.DataSource = dt;
+            }
+        }
+
+        private void btnSearchModelInfo_Click(object sender, EventArgs e)
+        {
+            string modelName = txtModelSearch.Text.Trim();
+            string infoType = cbSelectModelInfo.SelectedItem?.ToString();
+
+            if (string.IsNullOrEmpty(modelName))
+            {
+                MessageBox.Show("Please enter a model name.");
+                return;
+            }
+
+            SearchModelInfo(modelName, infoType);
+        }
+        private void FollowModel()
+        {
+            string modelName = txtModelSearch.Text.Trim();
+
+            if (string.IsNullOrEmpty(modelName))
+            {
+                MessageBox.Show("Please enter a model name to follow.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(CurrentUser))
+            {
+                MessageBox.Show("User not logged in!");
+                return;
+            }
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                cn.Open();
+
+                // Get the model's ID
+                int modelId;
+                using (SqlCommand cmd = new SqlCommand("SELECT id FROM Modelo WHERE nome = @nome", cn))
+                {
+                    cmd.Parameters.AddWithValue("@nome", modelName);
+                    object result = cmd.ExecuteScalar();
+                    if (result == null)
+                    {
+                        MessageBox.Show("Model not found.");
+                        return;
+                    }
+                    modelId = Convert.ToInt32(result);
+                }
+
+                // Call stored procedure
+                using (SqlCommand cmd = new SqlCommand("sp_FollowModel", cn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Username", CurrentUser);
+                    cmd.Parameters.AddWithValue("@ModelId", modelId);
+
+                    SqlParameter returnParam = new SqlParameter("@ReturnVal", SqlDbType.Int);
+                    returnParam.Direction = ParameterDirection.ReturnValue;
+                    cmd.Parameters.Add(returnParam);
+
+                    cmd.ExecuteNonQuery();
+
+                    int status = (int)returnParam.Value;
+
+                    if (status == 0)
+                        MessageBox.Show($"You already follow {modelName}.");
+                    else if (status == 1)
+                        MessageBox.Show($"You are now following {modelName}! 💙");
+                }
+            }
+        }
+
+
+
+        private void btnFollowModel_Click(object sender, EventArgs e)
+        {
+            FollowModel();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
         private void btnAddMarca_Click(object sender, EventArgs e)

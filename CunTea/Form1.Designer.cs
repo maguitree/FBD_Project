@@ -37,12 +37,22 @@
             this.dgvGeneral = new System.Windows.Forms.DataGridView();
             this.cbTableSelector = new System.Windows.Forms.ComboBox();
             this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.SearchEventInfoBtn = new System.Windows.Forms.Button();
             this.label29 = new System.Windows.Forms.Label();
             this.cbSelectEventInfo = new System.Windows.Forms.ComboBox();
             this.txtEventSearch = new System.Windows.Forms.TextBox();
             this.label27 = new System.Windows.Forms.Label();
             this.label28 = new System.Windows.Forms.Label();
             this.dgvEventInfo = new System.Windows.Forms.DataGridView();
+            this.tabPage6 = new System.Windows.Forms.TabPage();
+            this.FollowModelBtn = new System.Windows.Forms.Button();
+            this.label32 = new System.Windows.Forms.Label();
+            this.SearchModelInfoBtn = new System.Windows.Forms.Button();
+            this.cbSelectModelInfo = new System.Windows.Forms.ComboBox();
+            this.label31 = new System.Windows.Forms.Label();
+            this.txtModelSearch = new System.Windows.Forms.TextBox();
+            this.label30 = new System.Windows.Forms.Label();
+            this.dgvModelInfo = new System.Windows.Forms.DataGridView();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -116,8 +126,6 @@
             this.txtColecaoNome = new System.Windows.Forms.TextBox();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.serialPort1 = new System.IO.Ports.SerialPort(this.components);
-            this.SearchEventInfoBtn = new System.Windows.Forms.Button();
-            this.tabPage6 = new System.Windows.Forms.TabPage();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabControl4.SuspendLayout();
@@ -125,6 +133,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvGeneral)).BeginInit();
             this.tabPage5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEventInfo)).BeginInit();
+            this.tabPage6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvModelInfo)).BeginInit();
             this.tabPage2.SuspendLayout();
             this.tabControl3.SuspendLayout();
             this.removerMarca.SuspendLayout();
@@ -229,6 +239,16 @@
             this.tabPage5.Text = "Events";
             this.tabPage5.UseVisualStyleBackColor = true;
             // 
+            // SearchEventInfoBtn
+            // 
+            this.SearchEventInfoBtn.Location = new System.Drawing.Point(687, 4);
+            this.SearchEventInfoBtn.Name = "SearchEventInfoBtn";
+            this.SearchEventInfoBtn.Size = new System.Drawing.Size(75, 23);
+            this.SearchEventInfoBtn.TabIndex = 10;
+            this.SearchEventInfoBtn.Text = "Search";
+            this.SearchEventInfoBtn.UseVisualStyleBackColor = true;
+            this.SearchEventInfoBtn.Click += new System.EventHandler(this.btnSearchEventInfo_Click);
+            // 
             // label29
             // 
             this.label29.AutoSize = true;
@@ -278,6 +298,95 @@
             this.dgvEventInfo.Name = "dgvEventInfo";
             this.dgvEventInfo.Size = new System.Drawing.Size(756, 351);
             this.dgvEventInfo.TabIndex = 3;
+            // 
+            // tabPage6
+            // 
+            this.tabPage6.Controls.Add(this.FollowModelBtn);
+            this.tabPage6.Controls.Add(this.label32);
+            this.tabPage6.Controls.Add(this.SearchModelInfoBtn);
+            this.tabPage6.Controls.Add(this.cbSelectModelInfo);
+            this.tabPage6.Controls.Add(this.label31);
+            this.tabPage6.Controls.Add(this.txtModelSearch);
+            this.tabPage6.Controls.Add(this.label30);
+            this.tabPage6.Controls.Add(this.dgvModelInfo);
+            this.tabPage6.Location = new System.Drawing.Point(4, 22);
+            this.tabPage6.Name = "tabPage6";
+            this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage6.Size = new System.Drawing.Size(768, 390);
+            this.tabPage6.TabIndex = 2;
+            this.tabPage6.Text = "Models";
+            this.tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // FollowModelBtn
+            // 
+            this.FollowModelBtn.Location = new System.Drawing.Point(192, 32);
+            this.FollowModelBtn.Name = "FollowModelBtn";
+            this.FollowModelBtn.Size = new System.Drawing.Size(44, 23);
+            this.FollowModelBtn.TabIndex = 14;
+            this.FollowModelBtn.Text = "👤+";
+            this.FollowModelBtn.UseVisualStyleBackColor = true;
+            this.FollowModelBtn.Click += new System.EventHandler(this.btnFollowModel_Click);
+            // 
+            // label32
+            // 
+            this.label32.AutoSize = true;
+            this.label32.Location = new System.Drawing.Point(6, 37);
+            this.label32.Name = "label32";
+            this.label32.Size = new System.Drawing.Size(180, 13);
+            this.label32.TabIndex = 13;
+            this.label32.Text = "Did you like this model? Follow them!";
+            // 
+            // SearchModelInfoBtn
+            // 
+            this.SearchModelInfoBtn.Location = new System.Drawing.Point(687, 32);
+            this.SearchModelInfoBtn.Name = "SearchModelInfoBtn";
+            this.SearchModelInfoBtn.Size = new System.Drawing.Size(75, 23);
+            this.SearchModelInfoBtn.TabIndex = 12;
+            this.SearchModelInfoBtn.Text = "Search";
+            this.SearchModelInfoBtn.UseVisualStyleBackColor = true;
+            this.SearchModelInfoBtn.Click += new System.EventHandler(this.btnSearchModelInfo_Click);
+            // 
+            // cbSelectModelInfo
+            // 
+            this.cbSelectModelInfo.FormattingEnabled = true;
+            this.cbSelectModelInfo.Location = new System.Drawing.Point(267, 6);
+            this.cbSelectModelInfo.Name = "cbSelectModelInfo";
+            this.cbSelectModelInfo.Size = new System.Drawing.Size(121, 21);
+            this.cbSelectModelInfo.TabIndex = 11;
+            // 
+            // label31
+            // 
+            this.label31.AutoSize = true;
+            this.label31.Location = new System.Drawing.Point(207, 9);
+            this.label31.Name = "label31";
+            this.label31.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.label31.Size = new System.Drawing.Size(54, 13);
+            this.label31.TabIndex = 10;
+            this.label31.Text = "Show me:";
+            // 
+            // txtModelSearch
+            // 
+            this.txtModelSearch.Location = new System.Drawing.Point(84, 6);
+            this.txtModelSearch.Name = "txtModelSearch";
+            this.txtModelSearch.Size = new System.Drawing.Size(100, 20);
+            this.txtModelSearch.TabIndex = 8;
+            // 
+            // label30
+            // 
+            this.label30.AutoSize = true;
+            this.label30.Location = new System.Drawing.Point(6, 9);
+            this.label30.Name = "label30";
+            this.label30.Size = new System.Drawing.Size(73, 13);
+            this.label30.TabIndex = 5;
+            this.label30.Text = "Search Model";
+            // 
+            // dgvModelInfo
+            // 
+            this.dgvModelInfo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvModelInfo.Location = new System.Drawing.Point(6, 65);
+            this.dgvModelInfo.Name = "dgvModelInfo";
+            this.dgvModelInfo.Size = new System.Drawing.Size(756, 319);
+            this.dgvModelInfo.TabIndex = 4;
             // 
             // tabPage2
             // 
@@ -962,26 +1071,6 @@
             this.tabPage3.Text = "Minha Área";
             this.tabPage3.UseVisualStyleBackColor = true;
             // 
-            // SearchEventInfoBtn
-            // 
-            this.SearchEventInfoBtn.Location = new System.Drawing.Point(687, 4);
-            this.SearchEventInfoBtn.Name = "SearchEventInfoBtn";
-            this.SearchEventInfoBtn.Size = new System.Drawing.Size(75, 23);
-            this.SearchEventInfoBtn.TabIndex = 10;
-            this.SearchEventInfoBtn.Text = "Search";
-            this.SearchEventInfoBtn.UseVisualStyleBackColor = true;
-            this.SearchEventInfoBtn.Click += new System.EventHandler(this.btnSearchEventInfo_Click);
-            // 
-            // tabPage6
-            // 
-            this.tabPage6.Location = new System.Drawing.Point(4, 22);
-            this.tabPage6.Name = "tabPage6";
-            this.tabPage6.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage6.Size = new System.Drawing.Size(768, 390);
-            this.tabPage6.TabIndex = 2;
-            this.tabPage6.Text = "tabPage6";
-            this.tabPage6.UseVisualStyleBackColor = true;
-            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1000,6 +1089,9 @@
             this.tabPage5.ResumeLayout(false);
             this.tabPage5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEventInfo)).EndInit();
+            this.tabPage6.ResumeLayout(false);
+            this.tabPage6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvModelInfo)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             this.tabControl3.ResumeLayout(false);
@@ -1118,6 +1210,14 @@
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.Button SearchEventInfoBtn;
         private System.Windows.Forms.TabPage tabPage6;
+        private System.Windows.Forms.Button SearchModelInfoBtn;
+        private System.Windows.Forms.ComboBox cbSelectModelInfo;
+        private System.Windows.Forms.Label label31;
+        private System.Windows.Forms.TextBox txtModelSearch;
+        private System.Windows.Forms.Label label30;
+        private System.Windows.Forms.DataGridView dgvModelInfo;
+        private System.Windows.Forms.Button FollowModelBtn;
+        private System.Windows.Forms.Label label32;
     }
 }
 
