@@ -1168,6 +1168,134 @@ namespace CunTea
                 catch (Exception ex) { MessageBox.Show("Erro: " + ex.Message); }
             }
         }
+        private void AtualizarListaComentarios()
+        {
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+
+                    string sql = "SELECT * FROM udf_FiltrarTea(@User, @Evento)";
+                    SqlCommand cmd = new SqlCommand(sql, cn);
+
+                    if (string.IsNullOrWhiteSpace(filtrarUser.Text))
+                        cmd.Parameters.AddWithValue("@User", DBNull.Value);
+                    else
+                        cmd.Parameters.AddWithValue("@User", filtrarUser.Text);
+
+                    if (string.IsNullOrWhiteSpace(filtrarEvent.Text))
+                        cmd.Parameters.AddWithValue("@Evento", DBNull.Value);
+                    else
+                        cmd.Parameters.AddWithValue("@Evento", filtrarEvent.Text);
+
+                    SqlDataAdapter adapter = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+
+                    viewComments.DataSource = dt; 
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Erro ao carregar comentários: " + ex.Message);
+                }
+            }
+
+            viewComments.Columns["idComentario"].Visible = false;
+        }
+
+        private void filtrarUser_TextChanged(object sender, EventArgs e)
+        {
+            AtualizarListaComentarios();
+        }
+
+        private void filtrarEvent_TextChanged(object sender, EventArgs e)
+        {
+            AtualizarListaComentarios();
+        }
+
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (tabControl1.SelectedTab == abaTea) 
+            {
+                AtualizarListaComentarios();
+            }
+            else if (tabControl1.SelectedTab == tabMinhaArea) { 
+                CarregarMinhaAreaTotal();
+            }
+        }
+        private void CarregarMinhaAreaTotal()
+        {
+            if (string.IsNullOrEmpty(CurrentUser)) return;
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+
+                    // 1. CARREGAR OS MEUS COMENTÁRIOS
+                    SqlCommand cmdWritten = new SqlCommand("SELECT * FROM udf_myComments(@User)", cn);
+                    cmdWritten.Parameters.AddWithValue("@User", CurrentUser);
+                    DataTable dtWritten = new DataTable();
+                    new SqlDataAdapter(cmdWritten).Fill(dtWritten);
+                    viewMyComments.DataSource = dtWritten;
+
+                    // 2. CARREGAR OS LIKES DADOS
+                    SqlCommand cmdLiked = new SqlCommand("SELECT * FROM udf_commentsLiked(@User)", cn);
+                    cmdLiked.Parameters.AddWithValue("@User", CurrentUser);
+                    DataTable dtLiked = new DataTable();
+                    new SqlDataAdapter(cmdLiked).Fill(dtLiked);
+                    viewLiked.DataSource = dtLiked;
+
+                    //  QUEM EU SIGO
+                    SqlCommand cmdSegue = new SqlCommand("SELECT COUNT(*) FROM Segue WHERE username = @User", cn);
+                    cmdSegue.Parameters.AddWithValue("@User", CurrentUser);
+                    int countMarcas = (int)cmdSegue.ExecuteScalar();
+
+                    lblFollowing.Text = "Following: " + countMarcas;
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Erro ao carregar Minha Área: " + ex.Message);
+                }
+            }
+        }
+
+        private void darLike_Click(object sender, EventArgs e)
+        {
+            if (viewComments.CurrentRow == null) return;
+            if (string.IsNullOrEmpty(CurrentUser)) { MessageBox.Show("Erro: User vazio"); return; }
+
+            try
+            {
+                var valorId = viewComments.CurrentRow.Cells["idComentario"].Value;
+                if (valorId == null) return;
+                int idComentario = Convert.ToInt32(valorId);
+
+                string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+                using (SqlConnection cn = new SqlConnection(connectionString))
+                {
+                    cn.Open();
+                    SqlCommand cmd = new SqlCommand("sp_DarLike", cn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@IdComentario", idComentario);
+                    cmd.Parameters.AddWithValue("@Username", CurrentUser);
+                    cmd.ExecuteNonQuery();
+                }
+
+                AtualizarListaComentarios();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro Like/Dislike: " + ex.Message);
+            }
+        }
     }
 }
