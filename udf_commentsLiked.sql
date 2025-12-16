@@ -1,4 +1,4 @@
-CREATE OR ALTER FUNCTION udf_ComentariosQueGostei (@Username VARCHAR(30))
+CREATE OR ALTER FUNCTION udf_commentsLiked (@Username VARCHAR(30))
 RETURNS TABLE
 AS
 RETURN (

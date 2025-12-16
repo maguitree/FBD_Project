@@ -1,3 +1,4 @@
+
 DELETE FROM GostaDe;
 DELETE FROM Segue;
 DELETE FROM Roupa;
@@ -19,19 +20,18 @@ INSERT INTO Utilizador VALUES
 ('miguel', 'leite', 'acores@gmail.com', 0),
 ('david', 'pw4', 'david@example.com', 0);
 
-SET IDENTITY_INSERT Seguivel ON;
+
 INSERT INTO Seguivel (id) VALUES
 (1),(2),(3),(4),(5), (6), (7),
 (10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20),(21),(22),(23),(24),(25),(26),
 (30),(31),(32),(33),(34),(35);
-SET IDENTITY_INSERT Seguivel OFF;
 
-SET IDENTITY_INSERT Conteudo ON;
+
 INSERT INTO Conteudo (id) VALUES
 (1000),(1001),(1002),(1003),(1004),(1005),(1006),(1007),(1008),(1009),
 (2000),(2001),(2002),(2003),(2004),(2005),(2006),(2007),(2008),(2009),
 (2010),(2011),(2012),(2013),(2014),(2015),(2016),(2017),(2018),(2019);
-SET IDENTITY_INSERT Conteudo OFF;
+
 
 INSERT INTO Marca VALUES
 (1, 'Gucci', 'Florence', '1921-01-01'),
@@ -41,6 +41,7 @@ INSERT INTO Marca VALUES
 (5, 'Dior', 'Paris', '1946-12-16'),
 (6, 'Hermès', 'Paris', '1837-12-12'),
 (7, 'Victoria Secrets', 'California', '1977-06-12');
+
 
 INSERT INTO Modelo VALUES
 (10, 'Emily Stone', 'Runway', 25, 'USA'),
@@ -61,6 +62,7 @@ INSERT INTO Modelo VALUES
 (25, 'Violet Chachki', 'Commercial', 31, 'USA'),
 (26, 'Tyra Banks', 'Commercial', 50, 'USA');
 
+
 INSERT INTO Estilista VALUES
 (30, 'Marco Bianchi', 1),
 (31, 'Elena Rossi', 2),
@@ -68,6 +70,7 @@ INSERT INTO Estilista VALUES
 (33, 'Sara Kim', 4),
 (34, 'Lucas Pereira', 5),
 (35, 'Nina Horowitz', NULL);
+
 
 INSERT INTO Evento VALUES
 (1, 1, 2024, 'Fall', 'Milan', 'Gucci Fall Show'),
@@ -78,6 +81,7 @@ INSERT INTO Evento VALUES
 (6, 5, 2023, 'Winter', 'Paris', 'Dior Winter Gala'),
 (7, 3, 2025, 'Summer', 'London', 'LV Summer Show'),
 (8, 5, 2024, 'Fall', 'Rome', 'Dior Fall Couture');
+
 
 INSERT INTO Colecao VALUES
 (1000, 'Golden Mirage', 1, 1),
@@ -91,6 +95,7 @@ INSERT INTO Colecao VALUES
 (1008, 'Solar Edge', 7, 3),
 (1009, 'Eternity Line', 7, 3);
 
+
 INSERT INTO EstilistaCriaColecao VALUES
 (30,1000),(30,1001),(30,1002),
 (31,1003),
@@ -98,6 +103,7 @@ INSERT INTO EstilistaCriaColecao VALUES
 (33,1005),
 (34,1006),(34,1007),
 (35,1008);
+
 
 INSERT INTO Look VALUES
 (2000,1000,'Gold trimmed gown',10),
@@ -119,6 +125,7 @@ INSERT INTO Look VALUES
 (2016,1008,'Silk tropical wrap',17),
 (2017,1009,'Royal deep-blue gown',15),
 (2018,1009,'Parisian haute suit',13);
+
 
 INSERT INTO Roupa VALUES
 (1,2000,'Gold','Gown Top'),
@@ -162,14 +169,32 @@ INSERT INTO Roupa VALUES
 (39,2018,'Black','Haute Suit Pants'),
 (40,2018,'Burgundy','Pocket Square');
 
+
 INSERT INTO Segue VALUES
 ('sampiu',1),('sampiu',2),('sampiu',3),
 ('sebas',3),('sebas',4),
 ('miguel',5),('miguel',1),
 ('david',2),('david',4),('david',5);
 
+
 INSERT INTO GostaDe VALUES
 ('sampiu',1000),('sampiu',2000),('sampiu',2007),
 ('sebas',1003),('sebas',2009),('sebas',2014),
 ('miguel',1004),('miguel',2012),('miguel',2018),
 ('david',1005),('david',2010),('david',2017);
+
+INSERT INTO Comentario (texto, username, idConteudo, nLikes, data_hora) VALUES
+('Adorei esta coleção da Gucci! Muito clássico.', 'sampiu', 1000, 2, '2024-05-20 10:00:00'),
+('Não gosto muito deste estilo de inverno.', 'sebas', 1003, 0, '2024-05-21 14:30:00'),
+('Este look dourado é incrível!', 'miguel', 2000, 1, '2024-05-22 09:15:00'),
+('Alguém sabe onde comprar este casaco?', 'david', 2005, 0, '2024-05-22 18:45:00'),
+('A Prada nunca desilude.', 'sampiu', 1003, 5, '2024-05-23 11:20:00'),
+('Concordo, está top!', 'david', 1003, 0, '2024-05-23 12:00:00'),
+('Muito fraco para uma gala de verão.', 'sebas', 1008, 1, '2024-05-24 20:00:00');
+
+INSERT INTO LikesComentario (username, idComentario) VALUES
+('sebas', 1), ('miguel', 1), -- 2 likes no primeiro comentário
+('sampiu', 3),               -- 1 like no comentário do miguel
+('david', 5), ('miguel', 5), ('sebas', 5), ('sampiu', 5), ('david', 5), -- Vários likes no comentário 5
+('sampiu', 7);
+

@@ -150,32 +150,18 @@ CREATE TABLE Comentario (
     data_hora DATETIME DEFAULT GETDATE(),
     nLikes INT DEFAULT 0,
     username VARCHAR(30),
-    idEvento INT,
-    idMarca INT,
-    FOREIGN KEY (username) REFERENCES Utilizador(username),
-    FOREIGN KEY (idEvento, idMarca) REFERENCES Evento(idEvento, idMarca) ON DELETE CASCADE
+    idConteudo INT, 
+
+    FOREIGN KEY (username) REFERENCES Utilizador(username) ON DELETE CASCADE,
+    FOREIGN KEY (idConteudo) REFERENCES Conteudo(id) ON DELETE CASCADE
 );
-
-
 
 CREATE TABLE LikesComentario (
     username VARCHAR(30),
     idComentario INT,
     data_like DATETIME DEFAULT GETDATE(),
-    
     PRIMARY KEY (username, idComentario),
-    
-    FOREIGN KEY (username) REFERENCES Utilizador(username) ON DELETE NO ACTION, 
+    FOREIGN KEY (username) REFERENCES Utilizador(username) ON DELETE NO ACTION,
     FOREIGN KEY (idComentario) REFERENCES Comentario(idComentario) ON DELETE CASCADE
 );
 
-CREATE TABLE FollowUser (
-    username_seguidor VARCHAR(30), 
-    username_seguido VARCHAR(30),  
-    data_follow DATETIME DEFAULT GETDATE(),
-
-    PRIMARY KEY (username_seguidor, username_seguido),
-    
-    FOREIGN KEY (username_seguidor) REFERENCES Utilizador(username), 
-    FOREIGN KEY (username_seguido) REFERENCES Utilizador(username)   
-);

@@ -7,7 +7,6 @@ SELECT
     C.data_hora AS Hora,
     C.idConteudo,
     
-    -- Tenta ir buscar o nome à tabela Colecao, se não der, tenta à tabela Look
     COALESCE(Col.nome, L.descricao, 'Desconhecido') AS nomeConteudo,
     COALESCE(M_Col.nome, 'Marca Desconhecida') AS nomeMarca
 
