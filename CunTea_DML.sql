@@ -1,4 +1,4 @@
-
+DELETE FROM Comentario
 DELETE FROM GostaDe;
 DELETE FROM Segue;
 DELETE FROM Roupa;
@@ -20,18 +20,25 @@ INSERT INTO Utilizador VALUES
 ('miguel', 'leite', 'acores@gmail.com', 0),
 ('david', 'pw4', 'david@example.com', 0);
 
+SET IDENTITY_INSERT Seguivel ON;
 
 INSERT INTO Seguivel (id) VALUES
 (1),(2),(3),(4),(5), (6), (7),
 (10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20),(21),(22),(23),(24),(25),(26),
 (30),(31),(32),(33),(34),(35);
 
+SET IDENTITY_INSERT Seguivel OFF;
+
+
+
+SET IDENTITY_INSERT Conteudo ON;
 
 INSERT INTO Conteudo (id) VALUES
 (1000),(1001),(1002),(1003),(1004),(1005),(1006),(1007),(1008),(1009),
 (2000),(2001),(2002),(2003),(2004),(2005),(2006),(2007),(2008),(2009),
 (2010),(2011),(2012),(2013),(2014),(2015),(2016),(2017),(2018),(2019);
 
+SET IDENTITY_INSERT Conteudo OFF;
 
 INSERT INTO Marca VALUES
 (1, 'Gucci', 'Florence', '1921-01-01'),
@@ -183,18 +190,24 @@ INSERT INTO GostaDe VALUES
 ('miguel',1004),('miguel',2012),('miguel',2018),
 ('david',1005),('david',2010),('david',2017);
 
-INSERT INTO Comentario (texto, username, idConteudo, nLikes, data_hora) VALUES
-('Adorei esta coleção da Gucci! Muito clássico.', 'sampiu', 1000, 2, '2024-05-20 10:00:00'),
-('Não gosto muito deste estilo de inverno.', 'sebas', 1003, 0, '2024-05-21 14:30:00'),
-('Este look dourado é incrível!', 'miguel', 2000, 1, '2024-05-22 09:15:00'),
-('Alguém sabe onde comprar este casaco?', 'david', 2005, 0, '2024-05-22 18:45:00'),
-('A Prada nunca desilude.', 'sampiu', 1003, 5, '2024-05-23 11:20:00'),
-('Concordo, está top!', 'david', 1003, 0, '2024-05-23 12:00:00'),
-('Muito fraco para uma gala de verão.', 'sebas', 1008, 1, '2024-05-24 20:00:00');
+SET IDENTITY_INSERT Conteudo ON;
 
-INSERT INTO LikesComentario (username, idComentario) VALUES
-('sebas', 1), ('miguel', 1), -- 2 likes no primeiro comentário
-('sampiu', 3),               -- 1 like no comentário do miguel
-('david', 5), ('miguel', 5), ('sebas', 5), ('sampiu', 5), ('david', 5), -- Vários likes no comentário 5
-('sampiu', 7);
+INSERT INTO Conteudo(id) VALUES
+(3000),(3001),(3002),(3003),(3004),(3005),(3006);
 
+SET IDENTITY_INSERT Conteudo OFF;
+
+
+INSERT INTO Comentario(idComentario, texto, username, data_hora) VALUES
+(3000, 'Adorei esta coleção da Gucci! Muito clássico.', 'sampiu', '2024-05-20 10:00:00'),
+(3001, 'Não gosto muito deste estilo de inverno.', 'sebas', '2024-05-21 14:30:00'),
+(3002, 'Este look dourado é incrível!', 'miguel', '2024-05-22 09:15:00'),
+(3003, 'Alguém sabe onde comprar este casaco?', 'david', '2024-05-22 18:45:00'),
+(3004, 'A Prada nunca desilude.', 'sampiu', '2024-05-23 11:20:00'),
+(3005, 'Concordo, está top!', 'david', '2024-05-23 12:00:00'),
+(3006, 'Muito fraco para uma gala de verão.', 'sebas', '2024-05-24 20:00:00');
+
+INSERT INTO BadWords VALUES
+('palavrao'),
+('NAOPODESDIZERISTO'),
+('xpto')

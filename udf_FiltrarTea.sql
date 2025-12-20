@@ -3,11 +3,11 @@ RETURNS TABLE
 AS
 RETURN (
     SELECT TOP 100 PERCENT 
-        idComentario, Autor, Comentario, Likes, Hora, nomeConteudo, nomeMarca
-    FROM v_Tea
+        idComentario, Autor, Comentario, Likes, Hora
+    FROM vw_CommentLikes
     WHERE 
         (@UserBusca IS NULL OR Autor LIKE '%' + @UserBusca + '%') 
         AND 
-        (@ConteudoBusca IS NULL OR nomeConteudo LIKE '%' + @ConteudoBusca + '%')
+        (@ConteudoBusca IS NULL OR Comentario LIKE '%' + @ConteudoBusca + '%')
     ORDER BY Hora DESC
 );

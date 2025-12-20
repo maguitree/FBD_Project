@@ -3,14 +3,14 @@ RETURNS TABLE
 AS
 RETURN (
     SELECT 
+		C.idComentario,
         C.texto AS Comentario,
         C.username AS Autor_Original,
-        E.descricao AS Evento,
-        M.nome AS Marca,
-        L.data_like AS Dei_Like_Em
-    FROM LikesComentario L
-    INNER JOIN Comentario C ON L.idComentario = C.idComentario
-    INNER JOIN Evento E ON C.idEvento = E.idEvento AND C.idMarca = E.idMarca
-    INNER JOIN Marca M ON E.idMarca = M.id
-    WHERE L.username = @Username
+		vw_CommentLikes.Likes AS Likes
+
+    FROM Comentario C
+		JOIN Conteudo ON C.idComentario = Conteudo.id
+		JOIN GostaDe ON Conteudo.id = GostaDe.id
+		JOIN vw_CommentLikes ON C.idComentario = vw_CommentLikes.idComentario
+	WHERE GostaDe.username = @Username
 );

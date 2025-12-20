@@ -1,6 +1,4 @@
-
-DROP TABLE IF EXISTS LikesComentario;
-DROP TABLE IF EXISTS FollowUser;
+DROP TABLE IF EXISTS BadWords;
 DROP TABLE IF EXISTS Roupa;
 DROP TABLE IF EXISTS EstilistaCriaColecao;
 DROP TABLE IF EXISTS Segue;
@@ -41,11 +39,11 @@ CREATE TABLE Utilizador (
 );
 
 CREATE TABLE Seguivel(
-    id  INT PRIMARY KEY
+    id  INT IDENTITY(1,1) PRIMARY KEY
 );
 
 CREATE TABLE Conteudo(
-    id INT PRIMARY KEY
+    id INT IDENTITY(1,1) PRIMARY KEY
 );
 
 CREATE TABLE Segue(
@@ -145,23 +143,16 @@ CREATE TABLE Roupa(
 
 
 CREATE TABLE Comentario (
-    idComentario INT IDENTITY(1,1) PRIMARY KEY,
+    idComentario INT PRIMARY KEY,
     texto VARCHAR(500),
     data_hora DATETIME DEFAULT GETDATE(),
-    nLikes INT DEFAULT 0,
     username VARCHAR(30),
-    idConteudo INT, 
 
-    FOREIGN KEY (username) REFERENCES Utilizador(username) ON DELETE CASCADE,
-    FOREIGN KEY (idConteudo) REFERENCES Conteudo(id) ON DELETE CASCADE
+	FOREIGN KEY (idComentario) REFERENCES Conteudo(id) ON DELETE CASCADE,
+    FOREIGN KEY (username) REFERENCES Utilizador(username) ON DELETE CASCADE
 );
 
-CREATE TABLE LikesComentario (
-    username VARCHAR(30),
-    idComentario INT,
-    data_like DATETIME DEFAULT GETDATE(),
-    PRIMARY KEY (username, idComentario),
-    FOREIGN KEY (username) REFERENCES Utilizador(username) ON DELETE NO ACTION,
-    FOREIGN KEY (idComentario) REFERENCES Comentario(idComentario) ON DELETE CASCADE
-);
 
+CREATE TABLE BadWords (
+	badword VARCHAR(30)
+);

@@ -690,14 +690,14 @@ namespace CunTea
                 return;
             }
 
-            if (dgvCollectionInfo.SelectedRows.Count == 0)
+            if (dgvCollectionInfo.CurrentCell == null)
             {
                 MessageBox.Show("Please select a look.");
                 return;
             }
 
             int lookId = Convert.ToInt32(
-                dgvCollectionInfo.SelectedRows[0].Cells["idLook"].Value
+                dgvCollectionInfo.CurrentRow.Cells["idLook"].Value
             );
 
             ToggleLikeLook(lookId);
@@ -757,7 +757,7 @@ namespace CunTea
                 return;
             }
 
-            if (dgvCollectionInfo.SelectedRows.Count == 0)
+            if (dgvCollectionInfo.CurrentCell == null)
             {
                 MessageBox.Show("Please select an estilista.");
                 return;
@@ -770,7 +770,7 @@ namespace CunTea
             }
 
             int estilistaId = Convert.ToInt32(
-                dgvCollectionInfo.SelectedRows[0].Cells["idEstilista"].Value
+                dgvCollectionInfo.CurrentRow.Cells["idEstilista"].Value
             );
 
             string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
@@ -1283,7 +1283,7 @@ namespace CunTea
                 using (SqlConnection cn = new SqlConnection(connectionString))
                 {
                     cn.Open();
-                    SqlCommand cmd = new SqlCommand("sp_DarLike", cn);
+                    SqlCommand cmd = new SqlCommand("sp_DarLikeComentario", cn);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@IdComentario", idComentario);
                     cmd.Parameters.AddWithValue("@Username", CurrentUser);
@@ -1297,5 +1297,218 @@ namespace CunTea
                 MessageBox.Show("Erro Like/Dislike: " + ex.Message);
             }
         }
+        private void AddComment()
+        {
+            string commentText = txtComment.Text.Trim();
+
+            // Placeholder protection
+            if (string.IsNullOrEmpty(commentText))
+            {
+                MessageBox.Show("Please write a comment.");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(CurrentUser))
+            {
+                MessageBox.Show("User not logged in!");
+                return;
+            }
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
+        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+
+                    using (SqlCommand cmd = new SqlCommand("sp_AddComment", cn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.AddWithValue("@Username", CurrentUser);
+                        cmd.Parameters.AddWithValue("@Texto", commentText);
+
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    MessageBox.Show("💬 Comment added!");
+                }
+                catch (SqlException ex)
+                {
+                    // Check for the specific trigger error
+                    if (ex.Number == 80085) // matches THROW error code
+                    {
+                        MessageBox.Show("⚠️ ALERT: BAD WORD DETECTED! YOU NASTY! ⚠️");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Error adding comment: " + ex.Message);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Catch any other unexpected errors
+                    MessageBox.Show("Unexpected error: " + ex.Message);
+                }
+            }
+        }
+
+
+        private void btnAddComment_Click(object sender, EventArgs e)
+        {
+            AddComment();
+            AtualizarListaComentarios();
+        }
+
+        private void RemoveSelectedMyComment()
+        {
+            // Make sure a row is selected
+            if (viewMyComments.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a comment to remove.");
+                return;
+            }
+
+            // Get the comment ID from the selected row
+            var valorId = viewMyComments.CurrentRow.Cells["idComentario"].Value;
+            if (valorId == null)
+            {
+                MessageBox.Show("Could not find comment ID.");
+                return;
+            }
+
+            int idComentario = Convert.ToInt32(valorId);
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
+        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+
+                    using (SqlCommand cmd = new SqlCommand("sp_RemoveComment", cn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.AddWithValue("@IdComentario", idComentario);
+                        cmd.Parameters.AddWithValue("@Username", CurrentUser); // optional, if SP checks ownership
+
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    MessageBox.Show("✅ Comment removed successfully.");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error removing comment: " + ex.Message);
+                }
+            }
+
+            // Refresh comments
+            CarregarMinhaAreaTotal();
+        }
+
+        // Button click handler
+        private void btnRemoveMyComment_Click(object sender, EventArgs e)
+        {
+            RemoveSelectedMyComment();
+        }
+
+
+
+        /*=================== 
+         * 
+         * TRENDINGS FEED
+         * 
+         ===================*/
+
+        private void LoadTopTrending(string tipo, int topN)
+        {
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+
+                    string sql = "SELECT * FROM udf_TopTrending(@Tipo, @Num)";
+                    SqlCommand cmd = new SqlCommand(sql, cn);
+                    cmd.Parameters.AddWithValue("@Tipo", tipo);
+                    cmd.Parameters.AddWithValue("@Num", topN);
+
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    dgvTrending.DataSource = dt; // Assumes you have a DataGridView called dgvTrending
+
+                    // Optional: hide ID columns if present
+                    if (dt.Columns.Contains("tipo"))
+                        dgvTrending.Columns["tipo"].Visible = false;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Erro ao carregar top trendings: " + ex.Message);
+                }
+            }
+        }
+
+        private void btnTopModels_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtNumTop.Text.Trim(), out int topN) || topN <= 0 || topN > 100)
+            {
+                topN = 3;
+            }
+
+            LoadTopTrending("Modelo", topN);
+        }
+
+        private void btnTopBrands_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtNumTop.Text.Trim(), out int topN) || topN <= 0 || topN > 100)
+            {
+                topN = 3;
+            }
+
+            LoadTopTrending("Marca", topN);
+        }
+
+        private void btnTopCollections_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtNumTop.Text.Trim(), out int topN) || topN <= 0 || topN > 100)
+            {
+                topN = 3;
+            }
+
+            LoadTopTrending("Colecao", topN);
+        }
+
+        private void btnTopLooks_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtNumTop.Text.Trim(), out int topN) || topN <= 0 || topN > 100)
+            {
+                topN = 3;
+            }
+
+            LoadTopTrending("Look", topN);
+        }
+
+        private void btnTopStylists_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtNumTop.Text.Trim(), out int topN) || topN <= 0 || topN > 100)
+            {
+                topN = 3;
+            }
+
+            LoadTopTrending("Estilista", topN);
+        }
+
+
+
     }
 }

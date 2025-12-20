@@ -29,9 +29,10 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.Windows.Forms.Label trendingleaderboard;
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.tabControl4 = new System.Windows.Forms.TabControl();
+            this.TrendingsTab = new System.Windows.Forms.TabControl();
             this.tabPage4 = new System.Windows.Forms.TabPage();
             this.label26 = new System.Windows.Forms.Label();
             this.dgvGeneral = new System.Windows.Forms.DataGridView();
@@ -76,6 +77,16 @@
             this.txtCollectionSearch = new System.Windows.Forms.TextBox();
             this.label33 = new System.Windows.Forms.Label();
             this.dgvCollectionInfo = new System.Windows.Forms.DataGridView();
+            this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.label44 = new System.Windows.Forms.Label();
+            this.txtNumTop = new System.Windows.Forms.TextBox();
+            this.TrendingStylistsBtn = new System.Windows.Forms.Button();
+            this.TrendingLooksBtn = new System.Windows.Forms.Button();
+            this.TrendingCollectionsBtn = new System.Windows.Forms.Button();
+            this.TrendingBrandsBtn = new System.Windows.Forms.Button();
+            this.seethetop = new System.Windows.Forms.Label();
+            this.TrendingModelsBtn = new System.Windows.Forms.Button();
+            this.dgvTrending = new System.Windows.Forms.DataGridView();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -148,6 +159,8 @@
             this.txtColecaoIdEvento = new System.Windows.Forms.TextBox();
             this.txtColecaoNome = new System.Windows.Forms.TextBox();
             this.abaTea = new System.Windows.Forms.TabPage();
+            this.CommentBtn = new System.Windows.Forms.Button();
+            this.txtComment = new System.Windows.Forms.TextBox();
             this.darLike = new System.Windows.Forms.Button();
             this.filtrarEvent = new System.Windows.Forms.TextBox();
             this.label43 = new System.Windows.Forms.Label();
@@ -155,6 +168,7 @@
             this.filtrarUser = new System.Windows.Forms.TextBox();
             this.viewComments = new System.Windows.Forms.DataGridView();
             this.tabMinhaArea = new System.Windows.Forms.TabPage();
+            this.lblFollowing = new System.Windows.Forms.Label();
             this.viewLikedComments = new System.Windows.Forms.TabControl();
             this.abaMyComments = new System.Windows.Forms.TabPage();
             this.viewMyComments = new System.Windows.Forms.DataGridView();
@@ -162,10 +176,11 @@
             this.viewLiked = new System.Windows.Forms.DataGridView();
             this.serialPort1 = new System.IO.Ports.SerialPort(this.components);
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            this.lblFollowing = new System.Windows.Forms.Label();
+            this.RemoveCommentBtn = new System.Windows.Forms.Button();
+            trendingleaderboard = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
-            this.tabControl4.SuspendLayout();
+            this.TrendingsTab.SuspendLayout();
             this.tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvGeneral)).BeginInit();
             this.tabPage5.SuspendLayout();
@@ -176,6 +191,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvModelInfo)).BeginInit();
             this.tabPage7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCollectionInfo)).BeginInit();
+            this.tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvTrending)).BeginInit();
             this.tabPage2.SuspendLayout();
             this.tabControl3.SuspendLayout();
             this.removerMarca.SuspendLayout();
@@ -199,6 +216,16 @@
             ((System.ComponentModel.ISupportInitialize)(this.viewLiked)).BeginInit();
             this.SuspendLayout();
             // 
+            // trendingleaderboard
+            // 
+            trendingleaderboard.AutoSize = true;
+            trendingleaderboard.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            trendingleaderboard.Location = new System.Drawing.Point(288, 30);
+            trendingleaderboard.Name = "trendingleaderboard";
+            trendingleaderboard.Size = new System.Drawing.Size(205, 20);
+            trendingleaderboard.TabIndex = 9;
+            trendingleaderboard.Text = "🏆Trending Leaderboard🏆";
+            // 
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.tabPage1);
@@ -214,7 +241,7 @@
             // 
             // tabPage1
             // 
-            this.tabPage1.Controls.Add(this.tabControl4);
+            this.tabPage1.Controls.Add(this.TrendingsTab);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
@@ -223,18 +250,19 @@
             this.tabPage1.Text = "Feed & Trends";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
-            // tabControl4
+            // TrendingsTab
             // 
-            this.tabControl4.Controls.Add(this.tabPage4);
-            this.tabControl4.Controls.Add(this.tabPage5);
-            this.tabControl4.Controls.Add(this.tabPage8);
-            this.tabControl4.Controls.Add(this.tabPage6);
-            this.tabControl4.Controls.Add(this.tabPage7);
-            this.tabControl4.Location = new System.Drawing.Point(9, 6);
-            this.tabControl4.Name = "tabControl4";
-            this.tabControl4.SelectedIndex = 0;
-            this.tabControl4.Size = new System.Drawing.Size(776, 416);
-            this.tabControl4.TabIndex = 0;
+            this.TrendingsTab.Controls.Add(this.tabPage4);
+            this.TrendingsTab.Controls.Add(this.tabPage5);
+            this.TrendingsTab.Controls.Add(this.tabPage8);
+            this.TrendingsTab.Controls.Add(this.tabPage6);
+            this.TrendingsTab.Controls.Add(this.tabPage7);
+            this.TrendingsTab.Controls.Add(this.tabPage3);
+            this.TrendingsTab.Location = new System.Drawing.Point(9, 6);
+            this.TrendingsTab.Name = "TrendingsTab";
+            this.TrendingsTab.SelectedIndex = 0;
+            this.TrendingsTab.Size = new System.Drawing.Size(776, 416);
+            this.TrendingsTab.TabIndex = 0;
             // 
             // tabPage4
             // 
@@ -670,6 +698,109 @@
             this.dgvCollectionInfo.Name = "dgvCollectionInfo";
             this.dgvCollectionInfo.Size = new System.Drawing.Size(756, 319);
             this.dgvCollectionInfo.TabIndex = 5;
+            // 
+            // tabPage3
+            // 
+            this.tabPage3.Controls.Add(trendingleaderboard);
+            this.tabPage3.Controls.Add(this.label44);
+            this.tabPage3.Controls.Add(this.txtNumTop);
+            this.tabPage3.Controls.Add(this.TrendingStylistsBtn);
+            this.tabPage3.Controls.Add(this.TrendingLooksBtn);
+            this.tabPage3.Controls.Add(this.TrendingCollectionsBtn);
+            this.tabPage3.Controls.Add(this.TrendingBrandsBtn);
+            this.tabPage3.Controls.Add(this.seethetop);
+            this.tabPage3.Controls.Add(this.TrendingModelsBtn);
+            this.tabPage3.Controls.Add(this.dgvTrending);
+            this.tabPage3.Location = new System.Drawing.Point(4, 22);
+            this.tabPage3.Name = "tabPage3";
+            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage3.Size = new System.Drawing.Size(768, 390);
+            this.tabPage3.TabIndex = 5;
+            this.tabPage3.Text = "🏆Trending🏆";
+            this.tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // label44
+            // 
+            this.label44.AutoSize = true;
+            this.label44.Location = new System.Drawing.Point(156, 12);
+            this.label44.Name = "label44";
+            this.label44.Size = new System.Drawing.Size(56, 13);
+            this.label44.TabIndex = 8;
+            this.label44.Text = "(.max 100)";
+            // 
+            // txtNumTop
+            // 
+            this.txtNumTop.Location = new System.Drawing.Point(111, 9);
+            this.txtNumTop.Name = "txtNumTop";
+            this.txtNumTop.Size = new System.Drawing.Size(39, 20);
+            this.txtNumTop.TabIndex = 7;
+            // 
+            // TrendingStylistsBtn
+            // 
+            this.TrendingStylistsBtn.Location = new System.Drawing.Point(46, 180);
+            this.TrendingStylistsBtn.Name = "TrendingStylistsBtn";
+            this.TrendingStylistsBtn.Size = new System.Drawing.Size(90, 30);
+            this.TrendingStylistsBtn.TabIndex = 6;
+            this.TrendingStylistsBtn.Text = "Stylists";
+            this.TrendingStylistsBtn.UseVisualStyleBackColor = true;
+            this.TrendingStylistsBtn.Click += new System.EventHandler(this.btnTopStylists_Click);
+            // 
+            // TrendingLooksBtn
+            // 
+            this.TrendingLooksBtn.Location = new System.Drawing.Point(46, 293);
+            this.TrendingLooksBtn.Name = "TrendingLooksBtn";
+            this.TrendingLooksBtn.Size = new System.Drawing.Size(90, 30);
+            this.TrendingLooksBtn.TabIndex = 5;
+            this.TrendingLooksBtn.Text = "Looks";
+            this.TrendingLooksBtn.UseVisualStyleBackColor = true;
+            this.TrendingLooksBtn.Click += new System.EventHandler(this.btnTopLooks_Click);
+            // 
+            // TrendingCollectionsBtn
+            // 
+            this.TrendingCollectionsBtn.Location = new System.Drawing.Point(46, 235);
+            this.TrendingCollectionsBtn.Name = "TrendingCollectionsBtn";
+            this.TrendingCollectionsBtn.Size = new System.Drawing.Size(90, 30);
+            this.TrendingCollectionsBtn.TabIndex = 4;
+            this.TrendingCollectionsBtn.Text = "Collections";
+            this.TrendingCollectionsBtn.UseVisualStyleBackColor = true;
+            this.TrendingCollectionsBtn.Click += new System.EventHandler(this.btnTopCollections_Click);
+            // 
+            // TrendingBrandsBtn
+            // 
+            this.TrendingBrandsBtn.Location = new System.Drawing.Point(46, 127);
+            this.TrendingBrandsBtn.Name = "TrendingBrandsBtn";
+            this.TrendingBrandsBtn.Size = new System.Drawing.Size(90, 30);
+            this.TrendingBrandsBtn.TabIndex = 3;
+            this.TrendingBrandsBtn.Text = "Brands";
+            this.TrendingBrandsBtn.UseVisualStyleBackColor = true;
+            this.TrendingBrandsBtn.Click += new System.EventHandler(this.btnTopBrands_Click);
+            // 
+            // seethetop
+            // 
+            this.seethetop.AutoSize = true;
+            this.seethetop.Location = new System.Drawing.Point(43, 12);
+            this.seethetop.Name = "seethetop";
+            this.seethetop.Size = new System.Drawing.Size(62, 13);
+            this.seethetop.TabIndex = 2;
+            this.seethetop.Text = "See the top";
+            // 
+            // TrendingModelsBtn
+            // 
+            this.TrendingModelsBtn.Location = new System.Drawing.Point(46, 72);
+            this.TrendingModelsBtn.Name = "TrendingModelsBtn";
+            this.TrendingModelsBtn.Size = new System.Drawing.Size(90, 30);
+            this.TrendingModelsBtn.TabIndex = 1;
+            this.TrendingModelsBtn.Text = "Models";
+            this.TrendingModelsBtn.UseVisualStyleBackColor = true;
+            this.TrendingModelsBtn.Click += new System.EventHandler(this.btnTopModels_Click);
+            // 
+            // dgvTrending
+            // 
+            this.dgvTrending.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvTrending.Location = new System.Drawing.Point(261, 53);
+            this.dgvTrending.Name = "dgvTrending";
+            this.dgvTrending.Size = new System.Drawing.Size(264, 312);
+            this.dgvTrending.TabIndex = 0;
             // 
             // tabPage2
             // 
@@ -1346,6 +1477,8 @@
             // 
             // abaTea
             // 
+            this.abaTea.Controls.Add(this.CommentBtn);
+            this.abaTea.Controls.Add(this.txtComment);
             this.abaTea.Controls.Add(this.darLike);
             this.abaTea.Controls.Add(this.filtrarEvent);
             this.abaTea.Controls.Add(this.label43);
@@ -1359,6 +1492,24 @@
             this.abaTea.Text = "Tea";
             this.abaTea.UseVisualStyleBackColor = true;
             // 
+            // CommentBtn
+            // 
+            this.CommentBtn.Location = new System.Drawing.Point(9, 59);
+            this.CommentBtn.Name = "CommentBtn";
+            this.CommentBtn.Size = new System.Drawing.Size(75, 23);
+            this.CommentBtn.TabIndex = 8;
+            this.CommentBtn.Text = "Comment";
+            this.CommentBtn.UseVisualStyleBackColor = true;
+            this.CommentBtn.Click += new System.EventHandler(this.btnAddComment_Click);
+            // 
+            // txtComment
+            // 
+            this.txtComment.Location = new System.Drawing.Point(9, 12);
+            this.txtComment.Multiline = true;
+            this.txtComment.Name = "txtComment";
+            this.txtComment.Size = new System.Drawing.Size(490, 41);
+            this.txtComment.TabIndex = 7;
+            // 
             // darLike
             // 
             this.darLike.Location = new System.Drawing.Point(424, 85);
@@ -1371,7 +1522,7 @@
             // 
             // filtrarEvent
             // 
-            this.filtrarEvent.Location = new System.Drawing.Point(664, 87);
+            this.filtrarEvent.Location = new System.Drawing.Point(653, 85);
             this.filtrarEvent.Name = "filtrarEvent";
             this.filtrarEvent.Size = new System.Drawing.Size(127, 20);
             this.filtrarEvent.TabIndex = 5;
@@ -1380,7 +1531,7 @@
             // label43
             // 
             this.label43.AutoSize = true;
-            this.label43.Location = new System.Drawing.Point(513, 70);
+            this.label43.Location = new System.Drawing.Point(502, 69);
             this.label43.Name = "label43";
             this.label43.Size = new System.Drawing.Size(66, 13);
             this.label43.TabIndex = 4;
@@ -1389,7 +1540,7 @@
             // label42
             // 
             this.label42.AutoSize = true;
-            this.label42.Location = new System.Drawing.Point(661, 70);
+            this.label42.Location = new System.Drawing.Point(650, 69);
             this.label42.Name = "label42";
             this.label42.Size = new System.Drawing.Size(72, 13);
             this.label42.TabIndex = 3;
@@ -1397,7 +1548,7 @@
             // 
             // filtrarUser
             // 
-            this.filtrarUser.Location = new System.Drawing.Point(516, 86);
+            this.filtrarUser.Location = new System.Drawing.Point(505, 85);
             this.filtrarUser.Name = "filtrarUser";
             this.filtrarUser.Size = new System.Drawing.Size(142, 20);
             this.filtrarUser.TabIndex = 2;
@@ -1413,6 +1564,7 @@
             // 
             // tabMinhaArea
             // 
+            this.tabMinhaArea.Controls.Add(this.RemoveCommentBtn);
             this.tabMinhaArea.Controls.Add(this.lblFollowing);
             this.tabMinhaArea.Controls.Add(this.viewLikedComments);
             this.tabMinhaArea.Location = new System.Drawing.Point(4, 22);
@@ -1422,6 +1574,15 @@
             this.tabMinhaArea.TabIndex = 2;
             this.tabMinhaArea.Text = "Minha Área";
             this.tabMinhaArea.UseVisualStyleBackColor = true;
+            // 
+            // lblFollowing
+            // 
+            this.lblFollowing.AutoSize = true;
+            this.lblFollowing.Location = new System.Drawing.Point(36, 29);
+            this.lblFollowing.Name = "lblFollowing";
+            this.lblFollowing.Size = new System.Drawing.Size(63, 13);
+            this.lblFollowing.TabIndex = 1;
+            this.lblFollowing.Text = "Following: 0";
             // 
             // viewLikedComments
             // 
@@ -1471,14 +1632,15 @@
             this.viewLiked.Size = new System.Drawing.Size(776, 356);
             this.viewLiked.TabIndex = 0;
             // 
-            // lblFollowing
+            // RemoveCommentBtn
             // 
-            this.lblFollowing.AutoSize = true;
-            this.lblFollowing.Location = new System.Drawing.Point(36, 29);
-            this.lblFollowing.Name = "lblFollowing";
-            this.lblFollowing.Size = new System.Drawing.Size(63, 13);
-            this.lblFollowing.TabIndex = 1;
-            this.lblFollowing.Text = "Following: 0";
+            this.RemoveCommentBtn.Location = new System.Drawing.Point(670, 65);
+            this.RemoveCommentBtn.Name = "RemoveCommentBtn";
+            this.RemoveCommentBtn.Size = new System.Drawing.Size(108, 23);
+            this.RemoveCommentBtn.TabIndex = 1;
+            this.RemoveCommentBtn.Text = "Remove Comment";
+            this.RemoveCommentBtn.UseVisualStyleBackColor = true;
+            this.RemoveCommentBtn.Click += new System.EventHandler(this.btnRemoveMyComment_Click);
             // 
             // Form1
             // 
@@ -1491,7 +1653,7 @@
             this.Load += new System.EventHandler(this.Form1_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
-            this.tabControl4.ResumeLayout(false);
+            this.TrendingsTab.ResumeLayout(false);
             this.tabPage4.ResumeLayout(false);
             this.tabPage4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvGeneral)).EndInit();
@@ -1507,6 +1669,9 @@
             this.tabPage7.ResumeLayout(false);
             this.tabPage7.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCollectionInfo)).EndInit();
+            this.tabPage3.ResumeLayout(false);
+            this.tabPage3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvTrending)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             this.tabControl3.ResumeLayout(false);
@@ -1620,7 +1785,7 @@
         private System.Windows.Forms.TextBox txtDelIdColecao;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.TextBox txtDelEventoIdMarca;
-        private System.Windows.Forms.TabControl tabControl4;
+        private System.Windows.Forms.TabControl TrendingsTab;
         private System.Windows.Forms.TabPage tabPage4;
         private System.Windows.Forms.TabPage tabPage5;
         private System.Windows.Forms.DataGridView dgvGeneral;
@@ -1680,6 +1845,19 @@
         private System.Windows.Forms.TabPage abaLiked;
         private System.Windows.Forms.DataGridView viewLiked;
         private System.Windows.Forms.Label lblFollowing;
+        private System.Windows.Forms.Button CommentBtn;
+        private System.Windows.Forms.TextBox txtComment;
+        private System.Windows.Forms.TabPage tabPage3;
+        private System.Windows.Forms.Button TrendingLooksBtn;
+        private System.Windows.Forms.Button TrendingCollectionsBtn;
+        private System.Windows.Forms.Button TrendingBrandsBtn;
+        private System.Windows.Forms.Label seethetop;
+        private System.Windows.Forms.Button TrendingModelsBtn;
+        private System.Windows.Forms.DataGridView dgvTrending;
+        private System.Windows.Forms.Button TrendingStylistsBtn;
+        private System.Windows.Forms.Label label44;
+        private System.Windows.Forms.TextBox txtNumTop;
+        private System.Windows.Forms.Button RemoveCommentBtn;
     }
 }
 
