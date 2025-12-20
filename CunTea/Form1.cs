@@ -32,6 +32,12 @@ namespace CunTea
                 {
                     tabControl1.TabPages.Remove(tabPage2);
                 }
+
+                if (tabControl1.TabPages.Contains(tabLog))
+                {
+                    tabControl1.TabPages.Remove(tabLog);
+                }
+
                 this.Text = "Fashion Manager";
             }
             else
@@ -1168,6 +1174,35 @@ namespace CunTea
                 catch (Exception ex) { MessageBox.Show("Erro: " + ex.Message); }
             }
         }
+
+        private void btnAddLook_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtLookDesc.Text) || string.IsNullOrEmpty(txtLookColecaoId.Text))
+            {
+                MessageBox.Show("Preenche pelo menos a Descrição e o ID da Coleção!");
+                return;
+            }
+
+            ExecutarSPCriacao("sp_criarLook", cmd => {
+                cmd.Parameters.AddWithValue("@Descricao", txtLookDesc.Text);
+                cmd.Parameters.AddWithValue("@IdColecao", int.Parse(txtLookColecaoId.Text));
+
+                if (string.IsNullOrWhiteSpace(txtLookModeloId.Text))
+                {
+                    cmd.Parameters.AddWithValue("@IdModelo", DBNull.Value);
+                }
+                else
+                {
+                    cmd.Parameters.AddWithValue("@IdModelo", int.Parse(txtLookModeloId.Text));
+                }
+
+            }, "Look criado com sucesso!");
+
+            txtLookDesc.Clear();
+            txtLookColecaoId.Clear();
+            txtLookModeloId.Clear();
+        }
+
         private void AtualizarListaComentarios()
         {
             string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
@@ -1225,6 +1260,10 @@ namespace CunTea
             else if (tabControl1.SelectedTab == tabMinhaArea) { 
                 CarregarMinhaAreaTotal();
             }
+            else if (tabControl1.SelectedTab == tabLog)
+            {
+                CarregarLogs();
+            }
         }
         private void CarregarMinhaAreaTotal()
         {
@@ -1238,21 +1277,18 @@ namespace CunTea
                 {
                     cn.Open();
 
-                    // 1. CARREGAR OS MEUS COMENTÁRIOS
                     SqlCommand cmdWritten = new SqlCommand("SELECT * FROM udf_myComments(@User)", cn);
                     cmdWritten.Parameters.AddWithValue("@User", CurrentUser);
                     DataTable dtWritten = new DataTable();
                     new SqlDataAdapter(cmdWritten).Fill(dtWritten);
                     viewMyComments.DataSource = dtWritten;
 
-                    // 2. CARREGAR OS LIKES DADOS
                     SqlCommand cmdLiked = new SqlCommand("SELECT * FROM udf_commentsLiked(@User)", cn);
                     cmdLiked.Parameters.AddWithValue("@User", CurrentUser);
                     DataTable dtLiked = new DataTable();
                     new SqlDataAdapter(cmdLiked).Fill(dtLiked);
                     viewLiked.DataSource = dtLiked;
 
-                    //  QUEM EU SIGO
                     SqlCommand cmdSegue = new SqlCommand("SELECT COUNT(*) FROM Segue WHERE username = @User", cn);
                     cmdSegue.Parameters.AddWithValue("@User", CurrentUser);
                     int countMarcas = (int)cmdSegue.ExecuteScalar();
@@ -1263,6 +1299,34 @@ namespace CunTea
                 catch (Exception ex)
                 {
                     MessageBox.Show("Erro ao carregar Minha Área: " + ex.Message);
+                }
+            }
+        }
+
+        private void CarregarLogs()
+        {
+            if (!IsAdmin) return;
+
+            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
+            using (SqlConnection cn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    cn.Open();
+                    string sql = "SELECT * FROM LogRemocoes ORDER BY data_remocao DESC";
+
+                    SqlDataAdapter da = new SqlDataAdapter(sql, cn);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    viewLog.DataSource = dt;
+
+                    viewLog.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Erro ao carregar logs: " + ex.Message);
                 }
             }
         }

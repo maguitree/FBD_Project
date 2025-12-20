@@ -1,3 +1,4 @@
+DROP TABÇE IF EXISTS LogRemocoes;
 DROP TABLE IF EXISTS BadWords;
 DROP TABLE IF EXISTS Roupa;
 DROP TABLE IF EXISTS EstilistaCriaColecao;
@@ -155,4 +156,12 @@ CREATE TABLE Comentario (
 
 CREATE TABLE BadWords (
 	badword VARCHAR(30)
+);
+
+CREATE TABLE LogRemocoes (
+    idLog INT IDENTITY(1,1) PRIMARY KEY,
+    tabela_afetada VARCHAR(50),
+    id_removido INT,
+    quem_removeu VARCHAR(50),
+    data_remocao DATETIME DEFAULT GETDATE()
 );
