@@ -974,26 +974,6 @@ namespace CunTea
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         private void btnAddMarca_Click(object sender, EventArgs e)
         {
             ExecutarSPCriacao("sp_criarMarca", cmd => {
@@ -1520,8 +1500,6 @@ namespace CunTea
 
             LoadTopTrending("Estilista", topN);
         }
-
-
 
     }
 }
