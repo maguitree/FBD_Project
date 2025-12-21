@@ -16,6 +16,8 @@ namespace CunTea
 {
     public partial class Form1 : Form
     {
+        private const string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
+
         public bool IsAdmin = false;
         public string CurrentUser { get; set; } = "";
 
@@ -72,7 +74,7 @@ namespace CunTea
             txtSearchBrand.AutoCompleteSource = AutoCompleteSource.CustomSource;
             LoadMarcaAutoComplete();
             LoadMarcaInfoOptions();
-            
+
 
         }
 
@@ -101,7 +103,7 @@ namespace CunTea
             switch (selected)
             {
                 case "Events":
-                    sql = "SELECT * FROM Evento"; 
+                    sql = "SELECT * FROM Evento";
                     break;
                 case "Brands":
                     sql = "SELECT * FROM Marca";
@@ -118,9 +120,6 @@ namespace CunTea
                 default:
                     return;
             }
-
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -156,7 +155,6 @@ namespace CunTea
 
         private void LoadEventAutoComplete()
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -231,9 +229,6 @@ namespace CunTea
                     return;
             }
 
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
@@ -287,8 +282,6 @@ namespace CunTea
 
         private void LoadModelAutoComplete()
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101; Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -361,8 +354,6 @@ namespace CunTea
                     break;
             }
 
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -404,8 +395,6 @@ namespace CunTea
                 MessageBox.Show("User not logged in!");
                 return;
             }
-
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -483,9 +472,6 @@ namespace CunTea
 
         private void LoadCollectionAutoComplete()
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -551,9 +537,6 @@ namespace CunTea
                     break;
             }
 
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -608,9 +591,6 @@ namespace CunTea
                 MessageBox.Show("User not logged in!");
                 return;
             }
-
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -722,8 +702,6 @@ namespace CunTea
 
         private void ToggleLikeLook(int lookId)
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -779,9 +757,6 @@ namespace CunTea
                 dgvCollectionInfo.CurrentRow.Cells["idEstilista"].Value
             );
 
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -811,7 +786,7 @@ namespace CunTea
                         MessageBox.Show($"You unfollowed this stylist! 💔");
                         FollowStylistBtn.Text = "👤+";
                     }
-                        
+
                 }
             }
         }
@@ -840,8 +815,6 @@ namespace CunTea
 
         private void LoadMarcaAutoComplete()
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -907,8 +880,6 @@ namespace CunTea
                     break;
             }
 
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
@@ -951,8 +922,6 @@ namespace CunTea
                 MessageBox.Show("Please enter a brand name.");
                 return;
             }
-
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -1030,7 +999,7 @@ namespace CunTea
             ExecutarSPCriacao("sp_criarMarca", cmd => {
                 cmd.Parameters.AddWithValue("@Nome", txtMarcaNome.Text);
                 cmd.Parameters.AddWithValue("@Sede", txtMarcaSede.Text);
-                cmd.Parameters.AddWithValue("@DataCriacao", dptMarcaData.Value); 
+                cmd.Parameters.AddWithValue("@DataCriacao", dptMarcaData.Value);
             }, "Marca criada!");
 
             txtMarcaNome.Clear(); txtMarcaSede.Clear();
@@ -1087,7 +1056,6 @@ namespace CunTea
 
         private void ExecutarSPCriacao(string spName, Action<SqlCommand> addParameters, string successMessage)
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
@@ -1095,7 +1063,7 @@ namespace CunTea
                     cn.Open();
                     SqlCommand cmd = new SqlCommand(spName, cn);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    addParameters(cmd); 
+                    addParameters(cmd);
                     cmd.ExecuteNonQuery();
                     MessageBox.Show(successMessage);
                 }
@@ -1106,8 +1074,6 @@ namespace CunTea
         private void RunDeleteSP(string spName, string paramName, string idValue)
         {
             if (string.IsNullOrEmpty(idValue)) { MessageBox.Show("Insere o ID!"); return; }
-
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -1152,8 +1118,6 @@ namespace CunTea
 
         private void btnDelEvento_Click(object sender, EventArgs e)
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
@@ -1205,8 +1169,6 @@ namespace CunTea
 
         private void AtualizarListaComentarios()
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
@@ -1230,7 +1192,7 @@ namespace CunTea
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
 
-                    viewComments.DataSource = dt; 
+                    viewComments.DataSource = dt;
                 }
                 catch (Exception ex)
                 {
@@ -1253,11 +1215,12 @@ namespace CunTea
 
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (tabControl1.SelectedTab == abaTea) 
+            if (tabControl1.SelectedTab == abaTea)
             {
                 AtualizarListaComentarios();
             }
-            else if (tabControl1.SelectedTab == tabMinhaArea) { 
+            else if (tabControl1.SelectedTab == tabMinhaArea)
+            {
                 CarregarMinhaAreaTotal();
             }
             else if (tabControl1.SelectedTab == tabLog)
@@ -1268,8 +1231,6 @@ namespace CunTea
         private void CarregarMinhaAreaTotal()
         {
             if (string.IsNullOrEmpty(CurrentUser)) return;
-
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -1307,8 +1268,6 @@ namespace CunTea
         {
             if (!IsAdmin) return;
 
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
@@ -1341,8 +1300,6 @@ namespace CunTea
                 var valorId = viewComments.CurrentRow.Cells["idComentario"].Value;
                 if (valorId == null) return;
                 int idComentario = Convert.ToInt32(valorId);
-
-                string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
                 using (SqlConnection cn = new SqlConnection(connectionString))
                 {
@@ -1377,9 +1334,6 @@ namespace CunTea
                 MessageBox.Show("User not logged in!");
                 return;
             }
-
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -1445,9 +1399,6 @@ namespace CunTea
 
             int idComentario = Convert.ToInt32(valorId);
 
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;
-        Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
@@ -1492,8 +1443,6 @@ namespace CunTea
 
         private void LoadTopTrending(string tipo, int topN)
         {
-            string connectionString = @"Data Source=tcp:mednat.ieeta.pt\SQLSERVER,8101;Initial Catalog=p1g2;User ID=p1g2;Password=baddie250602!;TrustServerCertificate=True";
-
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 try
