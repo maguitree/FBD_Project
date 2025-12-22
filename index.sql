@@ -1,18 +1,18 @@
 -- para encontrar os nomes mais rapido
 CREATE INDEX IX_Marca_Nome ON Marca(nome)
-WITH (FILLFACTOR = 90);
+WITH (FILLFACTOR = 60);
 
 CREATE INDEX IX_Modelo_Nome ON Modelo(nome)
-WITH (FILLFACTOR = 90);
+WITH (FILLFACTOR = 60);
 
 CREATE INDEX IX_Estilista_Nome ON Estilista(nome)
-WITH (FILLFACTOR = 90);
+WITH (FILLFACTOR = 60);
 
 CREATE INDEX IX_Colecao_Nome ON Colecao(nome)
-WITH (FILLFACTOR = 90);
+WITH (FILLFACTOR = 60);
 
 CREATE INDEX IX_Evento_Descricao ON Evento(descricao)
-WITH (FILLFACTOR = 90);
+WITH (FILLFACTOR = 60);
 
 
 
@@ -22,7 +22,7 @@ CREATE INDEX IX_Comentario_Data ON Comentario(data_hora);
 
 -- no filtro "WHERE Autor = @User"
 CREATE INDEX IX_Comentario_User ON Comentario(username)
-WITH (FILLFACTOR = 90);
+WITH (FILLFACTOR = 60);
 
 -- para a ligação de Eventos e Marcas
 CREATE INDEX IX_Evento_IdMarca ON Evento(idMarca);

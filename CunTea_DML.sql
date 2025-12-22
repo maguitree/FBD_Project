@@ -25,18 +25,20 @@ SET IDENTITY_INSERT Seguivel ON;
 INSERT INTO Seguivel (id) VALUES
 (1),(2),(3),(4),(5), (6), (7),
 (10),(11),(12),(13),(14),(15),(16),(17),(18),(19),(20),(21),(22),(23),(24),(25),(26),
-(30),(31),(32),(33),(34),(35);
+(30),(31),(32),(33),(34),(35),
+(50), (51), (52),
+(60), (61), (62);
 
 SET IDENTITY_INSERT Seguivel OFF;
-
-
 
 SET IDENTITY_INSERT Conteudo ON;
 
 INSERT INTO Conteudo (id) VALUES
 (1000),(1001),(1002),(1003),(1004),(1005),(1006),(1007),(1008),(1009),
 (2000),(2001),(2002),(2003),(2004),(2005),(2006),(2007),(2008),(2009),
-(2010),(2011),(2012),(2013),(2014),(2015),(2016),(2017),(2018),(2019);
+(2010),(2011),(2012),(2013),(2014),(2015),(2016),(2017),(2018),(2019),
+(5000), (5001), (5002), 
+(6000), (6001), (6002), (6003);
 
 SET IDENTITY_INSERT Conteudo OFF;
 
@@ -47,7 +49,10 @@ INSERT INTO Marca VALUES
 (4, 'Balenciaga', 'Paris', '1919-11-20'),
 (5, 'Dior', 'Paris', '1946-12-16'),
 (6, 'Hermès', 'Paris', '1837-12-12'),
-(7, 'Victoria Secrets', 'California', '1977-06-12');
+(7, 'Victoria Secrets', 'California', '1977-06-12'),
+(50, 'Jean Paul Gaultier', 'Paris', '1976-04-24'),
+(51, 'Vivienne Westwood', 'London', '1971-12-01'),
+(52, 'Bvlgari', 'Rome', '1884-01-01');
 
 
 INSERT INTO Modelo VALUES
@@ -76,7 +81,10 @@ INSERT INTO Estilista VALUES
 (32, 'Thomas Legrand', 3),
 (33, 'Sara Kim', 4),
 (34, 'Lucas Pereira', 5),
-(35, 'Nina Horowitz', NULL);
+(35, 'Nina Horowitz', NULL),
+(60, 'Haider Ackermann', 50),   
+(61, 'Andreas Kronthaler', 51), 
+(62, 'Lucia Silvestri', 52);  
 
 
 INSERT INTO Evento VALUES
@@ -87,7 +95,10 @@ INSERT INTO Evento VALUES
 (5, 4, 2024, 'Summer', 'New York', 'Balenciaga Summer Event'),
 (6, 5, 2023, 'Winter', 'Paris', 'Dior Winter Gala'),
 (7, 3, 2025, 'Summer', 'London', 'LV Summer Show'),
-(8, 5, 2024, 'Fall', 'Rome', 'Dior Fall Couture');
+(8, 5, 2024, 'Fall', 'Rome', 'Dior Fall Couture'),
+(9, 50, 2024, 'Spring Couture', 'Paris', 'Gaultier by Ackermann Couture'),
+(10, 51, 2025, 'Fall', 'Paris', 'Vivienne Westwood Punk Revival'),
+(11, 52, 2024, 'High Jewelry', 'Venice', 'Bvlgari Mediterranea Gala');
 
 
 INSERT INTO Colecao VALUES
@@ -100,7 +111,11 @@ INSERT INTO Colecao VALUES
 (1006, 'Midnight Frost', 6, 5),
 (1007, 'Couture Essence', 8, 5),
 (1008, 'Solar Edge', 7, 3),
-(1009, 'Eternity Line', 7, 3);
+(1009, 'Eternity Line', 7, 3),
+(5000, 'Silent Couture', 9, 50),
+(5001, 'Tartan Rebels', 10, 51),
+(5002, 'Serpenti 75', 11, 52);
+
 
 
 INSERT INTO EstilistaCriaColecao VALUES
@@ -109,7 +124,10 @@ INSERT INTO EstilistaCriaColecao VALUES
 (32,1004),(32,1008),(32,1009),
 (33,1005),
 (34,1006),(34,1007),
-(35,1008);
+(35,1008),
+(60, 5000),
+(61, 5001),
+(62, 5002);
 
 
 INSERT INTO Look VALUES
@@ -131,7 +149,11 @@ INSERT INTO Look VALUES
 (2015,1008,'Summer breeze dress',19),
 (2016,1008,'Silk tropical wrap',17),
 (2017,1009,'Royal deep-blue gown',15),
-(2018,1009,'Parisian haute suit',13);
+(2018,1009,'Parisian haute suit',13),
+(6000, 5000, 'Teal feathered corset gown', 20), 
+(6001, 5001, 'Architectural tartan suit', 20),
+(6002, 5002, 'Emerald Serpenti Necklace', 20),
+(6003, 1006, 'Burgundy leather trench', 20);
 
 
 INSERT INTO Roupa VALUES
@@ -174,7 +196,16 @@ INSERT INTO Roupa VALUES
 (37,2018,'Black','Haute Suit Jacket'),
 (38,2018,'White','Haute Suit Shirt'),
 (39,2018,'Black','Haute Suit Pants'),
-(40,2018,'Burgundy','Pocket Square');
+(40,2018,'Burgundy','Pocket Square'),
+(100, 6000, 'Teal', 'Feather Bodice'),
+(101, 6000, 'Black', 'Silk Gloves'),
+(102, 6001, 'Red Plaid', 'Corset Jacket'),
+(103, 6001, 'Red Plaid', 'Mini Kilt'),
+(104, 6001, 'White', 'Platform Boots'),
+(105, 6002, 'Emerald', 'Serpenti Necklace'),
+(106, 6002, 'Black', 'Velvet Evening Dress'),
+(107, 6003, 'Burgundy', 'Leather Trench'),
+(108, 6003, 'Brown', 'Birkin 35');
 
 
 INSERT INTO Segue VALUES
