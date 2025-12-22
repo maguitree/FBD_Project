@@ -40,3 +40,5 @@ CREATE INDEX IX_Estilista_IdMarca ON Estilista(idMarca);
 
 -- para a ligação de comentario
 CREATE INDEX IX_GostaDe_IdConteudo ON GostaDe(id);
+
+
