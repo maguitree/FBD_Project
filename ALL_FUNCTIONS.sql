@@ -139,67 +139,50 @@ RETURN
 );
 GO
 
-CREATE OR ALTER FUNCTION udf_TopTrending (
-	@tipo VARCHAR(20),
-	@num	INT
+CREATE OR ALTER FUNCTION udf_GetEventInfo(
+	@Descricao VARCHAR(400)
 	)
-RETURNS TABLE
+	RETURNS TABLE
 AS
-RETURN
-(
-    SELECT TOP (@num) *
-    FROM
-    (
-        
-        SELECT
-            Modelo.nome AS Modelo,
-			ModelFollowers.Followers AS Score,
-            'Modelo' AS tipo
-        FROM ModelFollowers
-			JOIN Modelo ON ModelFollowers.id = Modelo.id
+	RETURN(
+		SELECT *
+		FROM AllEventInfo
+		WHERE descricao LIKE @Descricao
+		)
+GO
 
-        UNION ALL
+CREATE OR ALTER FUNCTION udf_GetBrandInfo(
+	@nomeMarca VARCHAR(50)
+	)
+	RETURNS TABLE
+AS
+	RETURN(
+		SELECT *
+		FROM AllBrandInfo
+		WHERE nome LIKE @nomeMarca
+		)
+GO
 
-        
-        SELECT
-			Look.descricao AS Look,
-			LookLikes.Likes as Score,
-            'Look' AS tipo
-        FROM Look
-			JOIN LookLikes ON Look.idLook = LookLikes.Likes
+CREATE OR ALTER FUNCTION udf_GetModelInfo(
+	@nomeModelo VARCHAR(50)
+	)
+	RETURNS TABLE
+AS
+	RETURN(
+		SELECT *
+		FROM AllModelInfo
+		WHERE nome LIKE @nomeModelo
+		)
+GO
 
-        UNION ALL
-
-        
-        SELECT
-			Colecao.nome AS Cole��o,
-			CollectionLikes.Likes AS Score,
-            'Colecao' AS tipo
-        FROM Colecao
-			JOIN CollectionLikes ON Colecao.id = CollectionLikes.id
-
-        UNION ALL
-
-        
-        SELECT
-			Marca.nome AS Marca,
-			MarcaFollowers.Followers AS Score,
-            'Marca' AS tipo
-        FROM Marca 
-			JOIN MarcaFollowers ON Marca.id = MarcaFollowers.id
-
-		UNION ALL
-
-		
-		 SELECT
-			Estilista.nome AS Estilista,
-			StylistFollowers.Followers AS Score,
-            'Estilista' AS tipo
-        FROM Estilista 
-			JOIN StylistFollowers ON Estilista.id = StylistFollowers.id
-
-    ) x
-	WHERE tipo = @tipo
-    ORDER BY Score DESC
-);
-go
+CREATE OR ALTER FUNCTION udf_GetCollectionInfo(
+	@nomeColecao VARCHAR(50)
+	)
+	RETURNS TABLE
+AS
+	RETURN(
+		SELECT *
+		FROM AllCollectionInfo
+		WHERE nome LIKE @nomeColecao
+		)
+GO

@@ -188,43 +188,38 @@ namespace CunTea
         {
             string sql = "";
 
-            // Map ComboBox selection to SQL or view
             switch (infoType)
             {
                 case "Modelos":
                     sql = @"SELECT DISTINCT descricao AS Evento, Modelo
-                            FROM AllEventInfo
-                            WHERE descricao LIKE @eventName";
+                    FROM dbo.udf_GetEventInfo(@eventName)";
                     break;
 
                 case "Coleções":
                     sql = @"SELECT DISTINCT descricao AS Evento, Coleção
-                            FROM  AllEventInfo
-                            WHERE descricao LIKE @eventName
-                            ";
+                    FROM dbo.udf_GetEventInfo(@eventName)";
                     break;
+
                 case "Looks":
                     sql = @"SELECT DISTINCT descricao AS Evento, Look
-                            FROM AllEventInfo
-                            WHERE descricao LIKE @eventName";
+                    FROM dbo.udf_GetEventInfo(@eventName)";
                     break;
+
                 case "Roupas":
                     sql = @"SELECT descricao AS Evento, Roupa
-                            FROM  AllEventInfo
-                            WHERE descricao LIKE @eventName";
+                    FROM dbo.udf_GetEventInfo(@eventName)";
                     break;
+
                 case "Estilistas":
                     sql = @"SELECT DISTINCT descricao AS Evento, Estilista
-                            FROM  AllEventInfo
-                            WHERE descricao LIKE @eventName
-                            ";
+                    FROM dbo.udf_GetEventInfo(@eventName)";
                     break;
+
                 case "All":
                     sql = @"SELECT descricao AS Evento, Modelo, Coleção, Look, Roupa, Estilista
-                            FROM AllEventInfo
-                            WHERE descricao LIKE @eventName
-                            ";
+                    FROM dbo.udf_GetEventInfo(@eventName)";
                     break;
+
                 default:
                     return;
             }
@@ -319,46 +314,44 @@ namespace CunTea
             {
                 case "Eventos":
                     sql = @"SELECT DISTINCT nome AS Modelo, Evento
-                    FROM AllModelInfo
-                    WHERE nome LIKE @modelName";
+                FROM dbo.udf_GetModelInfo(@nomeModelo)";
                     break;
 
                 case "Coleções":
                     sql = @"SELECT DISTINCT nome AS Modelo, Coleção
-                    FROM AllModelInfo
-                    WHERE nome LIKE @modelName";
+                FROM dbo.udf_GetModelInfo(@nomeModelo)";
                     break;
 
                 case "Looks":
                     sql = @"SELECT DISTINCT nome AS Modelo, Look
-                    FROM AllModelInfo
-                    WHERE nome LIKE @modelName";
+                FROM dbo.udf_GetModelInfo(@nomeModelo)";
                     break;
 
                 case "Roupas":
                     sql = @"SELECT DISTINCT nome AS Modelo, Roupa
-                    FROM AllModelInfo
-                    WHERE nome LIKE @modelName";
+                FROM dbo.udf_GetModelInfo(@nomeModelo)";
                     break;
 
                 case "Marcas":
                     sql = @"SELECT DISTINCT nome AS Modelo, Marca
-                    FROM AllModelInfo
-                    WHERE nome LIKE @modelName";
+                FROM dbo.udf_GetModelInfo(@nomeModelo)";
                     break;
 
                 case "All":
                     sql = @"SELECT DISTINCT nome AS Modelo, Followers, Marca, Evento, Coleção, Look, Roupa, Estilista
-                    FROM AllModelInfo
-                    WHERE nome LIKE @modelName";
+                FROM dbo.udf_GetModelInfo(@nomeModelo)";
                     break;
+
+                default:
+                    return;
             }
+
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
                 cn.Open();
                 SqlCommand cmd = new SqlCommand(sql, cn);
-                cmd.Parameters.AddWithValue("@modelName", "%" + modelName + "%");
+                cmd.Parameters.AddWithValue("@nomeModelo", "%" + modelName + "%");
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
@@ -508,34 +501,35 @@ namespace CunTea
             {
                 case "Modelos":
                     sql = @"SELECT DISTINCT nome AS Coleção, Modelo
-                    FROM AllCollectionInfo
-                    WHERE nome LIKE @collectionName";
+                FROM dbo.udf_GetCollectionInfo(@collectionName)";
                     break;
 
                 case "Looks":
                     sql = @"SELECT DISTINCT nome AS Coleção, Look, LookLikes, idLook
-                    FROM AllCollectionInfo
-                    WHERE nome LIKE @collectionName";
+                FROM dbo.udf_GetCollectionInfo(@collectionName)";
                     break;
 
                 case "Roupas":
                     sql = @"SELECT DISTINCT nome AS Coleção, Roupa
-                    FROM AllCollectionInfo
-                    WHERE nome LIKE @collectionName";
+                FROM dbo.udf_GetCollectionInfo(@collectionName)";
                     break;
 
                 case "Estilistas":
                     sql = @"SELECT DISTINCT nome AS Coleção, Estilista, EstilistaFollowers, idEstilista
-                    FROM AllCollectionInfo
-                    WHERE nome LIKE @collectionName";
+                FROM dbo.udf_GetCollectionInfo(@collectionName)";
                     break;
 
                 case "All":
-                    sql = @"SELECT DISTINCT nome AS Coleção, CollectionLikes, Estilista, EstilistaFollowers, idEstilista, Modelo, Look, LookLikes, idLook, Roupa
-                    FROM AllCollectionInfo
-                    WHERE nome LIKE @collectionName";
+                    sql = @"SELECT DISTINCT nome AS Coleção, CollectionLikes,
+                       Estilista, EstilistaFollowers, idEstilista,
+                       Modelo, Look, LookLikes, idLook, Roupa
+                FROM dbo.udf_GetCollectionInfo(@collectionName)";
                     break;
+
+                default:
+                    return;
             }
+
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
@@ -851,34 +845,33 @@ namespace CunTea
             {
                 case "Eventos":
                     sql = @"SELECT DISTINCT nome AS Marca, Evento
-                    FROM AllBrandInfo
-                    WHERE nome LIKE @marcaName";
+                FROM dbo.udf_GetBrandInfo(@marcaName)";
                     break;
 
                 case "Coleções":
                     sql = @"SELECT DISTINCT nome AS Marca, Coleção
-                    FROM AllBrandInfo
-                    WHERE nome LIKE @marcaName";
+                FROM dbo.udf_GetBrandInfo(@marcaName)";
                     break;
 
                 case "Estilistas":
                     sql = @"SELECT DISTINCT nome AS Marca, Estilista
-                    FROM AllBrandInfo
-                    WHERE nome LIKE @marcaName";
+                FROM dbo.udf_GetBrandInfo(@marcaName)";
                     break;
 
                 case "Modelos":
                     sql = @"SELECT DISTINCT nome AS Marca, Modelo
-                    FROM AllBrandInfo
-                    WHERE nome LIKE @marcaName";
+                FROM dbo.udf_GetBrandInfo(@marcaName)";
                     break;
 
                 case "All":
                     sql = @"SELECT DISTINCT nome AS Marca, Followers, Evento, Coleção, Estilista
-                    FROM AllBrandInfo
-                    WHERE nome LIKE @marcaName";
+                FROM dbo.udf_GetBrandInfo(@marcaName)";
                     break;
+
+                default:
+                    return;
             }
+
 
             using (SqlConnection cn = new SqlConnection(connectionString))
             {
